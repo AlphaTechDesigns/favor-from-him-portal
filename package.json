@@ -1,0 +1,45 @@
+{
+  "name": "ffh-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Favor From Him Inc. \u2014 Housing Assistance Application, Owner Portal, analytics and email automation",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start -p ${PORT:-3000}",
+    "worker": "tsx --env-file-if-exists=.env scripts/worker.ts",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "start:railway": "prisma migrate deploy && tsx prisma/seed.ts && next start -p ${PORT:-3000}"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.700.0",
+    "@aws-sdk/s3-request-presigner": "3.700.0",
+    "@prisma/client": "5.22.0",
+    "clsx": "2.1.1",
+    "next": "14.2.35",
+    "next-auth": "5.0.0-beta.25",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.4",
+    "resend": "6.44.0",
+    "zod": "3.23.8",
+    "tsx": "4.19.2",
+    "prisma": "5.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.6",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.15",
+    "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-white font-body text-[16px] font-light leading-relaxed text-ink antialiased;
+}
+
+/* Brand focus ring: decorative teal is allowed for focus indicators (3:1 against white is met by the 3px ring + offset). */
+:focus-visible {
+  outline: 3px solid #09d0d0;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[47px] items-center justify-center gap-2 rounded-full px-7 text-[16px] font-normal transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-strong text-white hover:bg-brand-deep;
+  }
+  .btn-ghost {
+    @apply btn border border-grey bg-white text-ink hover:border-brand-strong hover:text-brand-strong;
+  }
+  .btn-sm {
+    @apply min-h-[36px] px-4 text-[14px];
+  }
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-normal text-ink;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-grey bg-white px-4 py-3 text-[16px] font-light text-ink placeholder:text-grey-text/70 transition-shadow focus:border-brand-strong focus:outline-none focus:ring-2 focus:ring-brand-teal/40;
+  }
+  .input-error {
+    @apply border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/25;
+  }
+  .help {
+    @apply mt-1.5 text-[14px] text-grey-text;
+  }
+  .error-text {
+    @apply mt-1.5 flex items-start gap-1.5 text-[14px] font-normal text-[#B42318];
+  }
+  .card {
+    @apply rounded-card border border-grey-soft bg-white;
+  }
+  .h-display {
+    @apply font-display font-normal tracking-tight text-ink;
+  }
+}

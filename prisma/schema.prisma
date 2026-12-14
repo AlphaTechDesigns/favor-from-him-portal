@@ -1,0 +1,292 @@
+// Favor From Him — Housing Assistance Application data model.
+// Sensitive fields (*Enc) are AES-256-GCM ciphertext written by src/lib/crypto.ts.
+// All instants are timestamptz so `AT TIME ZONE 'America/New_York'` converts UTC → Eastern correctly.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  owner
+  staff
+}
+
+enum AppStatus {
+  submitted
+  under_review
+  info_requested
+  pending_decision
+  approved
+  waitlisted
+  denied
+  paid
+  closed
+  withdrawn
+}
+
+enum Priority {
+  safety
+  urgent
+  standard
+}
+
+model OwnerUser {
+  id          String    @id @default(uuid())
+  email       String    @unique // lowercase
+  googleSub   String?   @unique @map("google_sub")
+  name        String?
+  role        Role      @default(owner)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastLoginAt DateTime? @map("last_login_at") @db.Timestamptz(3)
+
+  assigned      Application[]   @relation("assigned")
+  statusChanges StatusHistory[]
+  auditEntries  AuditLog[]
+
+  @@map("owner_users")
+}
+
+model Application {
+  id             String     @id @default(uuid())
+  trackingNumber String     @unique @map("tracking_number")
+  period         String
+  status         AppStatus  @default(submitted)
+  priority       Priority   @default(standard)
+  submittedAt    DateTime   @default(now()) @map("submitted_at") @db.Timestamptz(3)
+  updatedAt      DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  legalFirstName String     @map("legal_first_name")
+  legalLastName  String     @map("legal_last_name")
+  email          String
+  phoneNorm      String     @map("phone_norm")
+  dobEnc         String     @map("dob_enc")
+  dobHash        String     @map("dob_hash")
+  ssnLast4Enc    String?    @map("ssn_last4_enc")
+  county         String
+  householdSize  Int        @map("household_size")
+  totalRequested Decimal    @default(0) @map("total_requested") @db.Decimal(12, 2)
+  wasReferred    Boolean    @default(false) @map("was_referred")
+  referralEmail  String?    @map("referral_email")
+  safetyMode     Boolean    @default(false) @map("safety_mode")
+  /// Public answers (sensitive values removed — they live in *Enc columns / `secrets`).
+  answers        Json
+  /// Encrypted JSON blob of sensitive repeater values (account numbers).
+  secretsEnc     String?    @map("secrets_enc")
+  schemaVersion  String     @map("schema_version")
+  ipHash         String?    @map("ip_hash")
+  userAgent      String?    @map("user_agent")
+  assignedToId   String?    @map("assigned_to")
+  assignedTo     OwnerUser? @relation("assigned", fields: [assignedToId], references: [id])
+
+  files         ApplicationFile[]
+  statusHistory StatusHistory[]
+  review        OfficeReview?
+  emails        EmailEvent[]
+  uploadTokens  UploadToken[]
+
+  @@index([submittedAt])
+  @@index([status, priority, submittedAt])
+  @@index([period, email])
+  @@index([period, phoneNorm])
+  @@index([period, legalLastName, dobHash])
+  @@map("applications")
+}
+
+model ApplicationFile {
+  id            String       @id @default(uuid())
+  applicationId String?      @map("application_id")
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  uploadSession String       @map("upload_session")
+  docType       String       @map("doc_type")
+  storageKey    String       @unique @map("storage_key")
+  originalName  String       @map("original_name")
+  mime          String
+  sizeBytes     Int          @map("size_bytes")
+  uploadedVia   String       @default("form") @map("uploaded_via")
+  uploadedAt    DateTime     @default(now()) @map("uploaded_at") @db.Timestamptz(3)
+
+  @@index([applicationId])
+  @@index([uploadSession])
+  @@map("application_files")
+}
+
+model StatusHistory {
+  id              String      @id @default(uuid())
+  applicationId   String      @map("application_id")
+  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  fromStatus      AppStatus?  @map("from_status")
+  toStatus        AppStatus   @map("to_status")
+  changedById     String?     @map("changed_by")
+  changedBy       OwnerUser?  @relation(fields: [changedById], references: [id])
+  changedAt       DateTime    @default(now()) @map("changed_at") @db.Timestamptz(3)
+  note            String?
+  notifyApplicant Boolean     @default(true) @map("notify_applicant")
+
+  @@index([applicationId, changedAt])
+  @@map("status_history")
+}
+
+model OfficeReview {
+  applicationId     String      @id @map("application_id")
+  application       Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  checklist         Json        @default("[]")
+  eligibility       String?
+  locationOutcome   String?     @map("location_outcome")
+  financialOutcome  String?     @map("financial_outcome")
+  fundingSource     String?     @map("funding_source")
+  approvedPayee     String?     @map("approved_payee")
+  approvedAmount    Decimal?    @map("approved_amount") @db.Decimal(12, 2)
+  paymentRef        String?     @map("payment_ref")
+  paymentDate       DateTime?   @map("payment_date") @db.Date
+  resourcesProvided String?     @map("resources_provided")
+  denialReason      String?     @map("denial_reason")
+  staffSignedBy     String?     @map("staff_signed_by")
+  staffSignedAt     DateTime?   @map("staff_signed_at") @db.Timestamptz(3)
+  ceoApprovedBy     String?     @map("ceo_approved_by")
+  ceoApprovedAt     DateTime?   @map("ceo_approved_at") @db.Timestamptz(3)
+  decisionDate      DateTime?   @map("decision_date") @db.Date
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("office_review")
+}
+
+// ── Email automation ─────────────────────────────────────
+
+enum EmailTrigger {
+  submitted // a new application is saved
+  status_changed // an owner changes status (statusFilter narrows it)
+  files_uploaded // applicant uploads through an info-request link
+  duplicate_blocked // one-application-per-household rule fired
+  daily_digest // scheduled, owners only
+  monthly_summary // scheduled, owners only
+}
+
+enum Recipient {
+  applicant
+  owners
+  referral_worker
+  custom
+}
+
+model EmailTemplate {
+  id        String      @id @default(uuid())
+  key       String      @unique
+  name      String
+  subject   String
+  /// Lightweight markup: paragraphs, **bold**, [text](url), {{variables}}, [[button:Label|{{url}}]]
+  body      String
+  system    Boolean     @default(false) // system templates can be edited but not deleted
+  updatedAt DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+  rules     EmailRule[]
+
+  @@map("email_templates")
+}
+
+model EmailRule {
+  id                  String        @id @default(uuid())
+  name                String
+  enabled             Boolean       @default(true)
+  trigger             EmailTrigger
+  /// For status_changed: only fire when the new status is in this list (empty = any).
+  statusFilter        AppStatus[]   @default([]) @map("status_filter")
+  /// Only fire for these priorities (empty = any).
+  priorityFilter      Priority[]    @default([]) @map("priority_filter")
+  recipient           Recipient
+  customEmail         String?       @map("custom_email")
+  /// Follow-up sequences: send N minutes after the trigger.
+  delayMinutes        Int           @default(0) @map("delay_minutes")
+  /// For delayed sends: cancel if the application has left the status it was in when queued.
+  requireSameStatus   Boolean       @default(false) @map("require_same_status")
+  /// Respect the owner's per-change "Notify applicant" toggle (status_changed only).
+  respectNotifyToggle Boolean       @default(true) @map("respect_notify_toggle")
+  templateId          String        @map("template_id")
+  template            EmailTemplate @relation(fields: [templateId], references: [id])
+  sortOrder           Int           @default(0) @map("sort_order")
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  events              EmailEvent[]
+
+  @@map("email_rules")
+}
+
+enum EmailStatus {
+  queued
+  sent
+  failed
+  cancelled
+}
+
+model EmailEvent {
+  id                String       @id @default(uuid())
+  applicationId     String?      @map("application_id")
+  application       Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  ruleId            String?      @map("rule_id")
+  rule              EmailRule?   @relation(fields: [ruleId], references: [id], onDelete: SetNull)
+  workflow          String
+  recipient         String
+  templateKey       String       @map("template_key")
+  idempotencyKey    String       @unique @map("idempotency_key")
+  status            EmailStatus  @default(queued)
+  scheduledFor      DateTime     @default(now()) @map("scheduled_for") @db.Timestamptz(3)
+  guardStatus       AppStatus?   @map("guard_status")
+  context           Json         @default("{}")
+  attempts          Int          @default(0)
+  providerMessageId String?      @map("provider_message_id")
+  error             String?
+  subject           String?
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  sentAt            DateTime?    @map("sent_at") @db.Timestamptz(3)
+
+  @@index([status, scheduledFor])
+  @@index([applicationId])
+  @@map("email_events")
+}
+
+model UploadToken {
+  id            String      @id @default(uuid())
+  applicationId String      @map("application_id")
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  tokenHash     String      @unique @map("token_hash")
+  requestedDocs String[]    @map("requested_docs")
+  expiresAt     DateTime    @map("expires_at") @db.Timestamptz(3)
+  usedAt        DateTime?   @map("used_at") @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("upload_tokens")
+}
+
+model AuditLog {
+  id         String     @id @default(uuid())
+  actorId    String?    @map("actor_id")
+  actor      OwnerUser? @relation(fields: [actorId], references: [id])
+  actorEmail String?    @map("actor_email")
+  action     String
+  entity     String?
+  entityId   String?    @map("entity_id")
+  at         DateTime   @default(now()) @db.Timestamptz(3)
+  ip         String?
+  details    Json       @default("{}")
+
+  @@index([at])
+  @@map("audit_log")
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  windowEnd DateTime @map("window_end") @db.Timestamptz(3)
+
+  @@map("rate_limits")
+}
+
+model Counter {
+  name  String @id
+  value Int
+
+  @@map("counters")
+}

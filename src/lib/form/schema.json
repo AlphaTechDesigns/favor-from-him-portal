@@ -1,0 +1,2722 @@
+{
+  "$schemaVersion": "1.0.0",
+  "formId": "ffh_housing_assistance_2026_27",
+  "title": "Housing Assistance Application",
+  "organization": "Favor From Him Inc.",
+  "subtitle": "Housing Location Support • Financial Assistance • Resource Navigation",
+  "assistancePeriod": {
+    "label": "2026–27",
+    "start": "2026-07-01",
+    "end": "2027-06-30",
+    "note": "Period dates are an assumption; confirm with the owner."
+  },
+  "source": "Favor_From_Him_Housing_Assistance_Application_26-27.docx",
+  "conventions": {
+    "requiredSource": "Values marked requiredBasis='document' come from wording in the form (e.g. 'Optional', 'if applicable'). requiredBasis='inferred' is a recommended default the owner should confirm.",
+    "conditionSyntax": "showIf / requiredIf use {field, op, value}. op ∈ eq, neq, in, includes, includesAny, notEmpty. 'all'/'any' combine conditions.",
+    "addedFields": "Fields with addedControl=true do not appear in the document; they exist only to drive conditional logic.",
+    "sensitive": "Fields with sensitive=true must be encrypted at rest and masked in the portal list view."
+  },
+  "notices": [
+    {
+      "id": "important_notice",
+      "placement": "before_step_1",
+      "style": "callout",
+      "text": "Submitting this application does not guarantee housing placement, approval, payment, or financial assistance. Services depend on eligibility, available funding, available housing, landlord or provider approval, required documentation, and program capacity. Favor From Him Inc. will make available appropriate resources, referrals, and housing-search information when possible."
+    },
+    {
+      "id": "site_urgent_notice",
+      "placement": "before_step_1",
+      "style": "callout",
+      "text": "Please submit only one request. We are not an emergency service and do not provide housing, hotel stays, or immediate crisis assistance.",
+      "sourceNote": "Taken from the live website's Urgent Notice pop-up, not from the document."
+    }
+  ],
+  "introContent": {
+    "mission": "To glorify God by putting Him first in all we do, serving others as we would want to be served, and offering a hand up, not a handout to those in need.",
+    "vision": "To build a community where every family experiences the love of Christ through stable housing, restored dignity, and the opportunity to thrive—not just survive"
+  },
+  "steps": [
+    {
+      "id": "s0_services_protocol",
+      "number": 0,
+      "title": "Assistance Available & Application Protocol",
+      "fields": [
+        {
+          "id": "assistance_requested",
+          "label": "Which kinds of help are you asking for?",
+          "type": "checkbox_group",
+          "required": true,
+          "requiredBasis": "inferred",
+          "minSelected": 1,
+          "options": [
+            {
+              "value": "housing_search",
+              "label": "Housing-location information and housing-search support"
+            },
+            {
+              "value": "landlord_referral",
+              "label": "Landlord or property referral coordination"
+            },
+            {
+              "value": "security_deposit",
+              "label": "Security-deposit assistance"
+            },
+            {
+              "value": "first_month_rent",
+              "label": "First month's rent assistance"
+            },
+            {
+              "value": "utility_deposit",
+              "label": "Utility deposit or connection assistance"
+            },
+            {
+              "value": "utility_reconnection",
+              "label": "Utility reconnection assistance"
+            },
+            {
+              "value": "case_management",
+              "label": "Case management and resource navigation"
+            },
+            {
+              "value": "partner_referral",
+              "label": "Referral to partner agencies and community resources"
+            }
+          ]
+        },
+        {
+          "id": "protocol_text",
+          "label": "Favor From Him Inc. Application Protocol",
+          "type": "content_block",
+          "required": false,
+          "ordered": true,
+          "items": [
+            "Only one application may be submitted per client or household during the applicable assistance period.",
+            "Applications must be submitted through the organization's approved online or designated submission process.",
+            "Applications are reviewed in the order received, but approval also depends on urgency, eligibility, documentation, funding restrictions, and available resources.",
+            "Repeated telephone calls will not speed up review. Calls regarding an application should come from an assisting agency or authorized professional when applicable.",
+            "No applicant receives preference based on personal relationships, referrals, status, or who sent the applicant.",
+            "Favor From Him Inc. does not provide hotel stays or guaranteed emergency assistance through this application.",
+            "Payments, when approved, are made directly to verified landlords, property managers, or utility providers—not to applicants.",
+            "Incomplete, false, altered, or unverifiable information may delay review or result in denial or closure."
+          ]
+        },
+        {
+          "id": "protocol_ack",
+          "label": "I have read and understand the Application Protocol.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred",
+          "addedControl": true
+        }
+      ]
+    },
+    {
+      "id": "s1_applicant",
+      "number": 1,
+      "title": "Applicant Information",
+      "groups": [
+        {
+          "id": "applicant",
+          "title": null,
+          "fields": [
+            {
+              "id": "legal_first_name",
+              "label": "Legal First Name",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred",
+              "maxLength": 60,
+              "note": "Document has one field 'Legal Name (First, Middle, Last)'; split into three for clean data."
+            },
+            {
+              "id": "legal_middle_name",
+              "label": "Legal Middle Name",
+              "type": "text",
+              "required": false,
+              "maxLength": 60
+            },
+            {
+              "id": "legal_last_name",
+              "label": "Legal Last Name",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred",
+              "maxLength": 60
+            },
+            {
+              "id": "preferred_name",
+              "label": "Preferred Name",
+              "type": "text",
+              "required": false
+            },
+            {
+              "id": "date_of_birth",
+              "label": "Date of Birth",
+              "type": "date",
+              "required": true,
+              "requiredBasis": "inferred",
+              "sensitive": true,
+              "validation": {
+                "maxDate": "today",
+                "minAgeYears": 18
+              },
+              "note": "Confirm whether applicants under 18 (emancipated minors) are allowed."
+            },
+            {
+              "id": "ssn_last4",
+              "label": "Last 4 Digits of SSN",
+              "type": "text",
+              "required": false,
+              "requiredBasis": "inferred",
+              "sensitive": true,
+              "validation": {
+                "pattern": "^[0-9]{4}$"
+              },
+              "inputMode": "numeric",
+              "note": "Kept optional so applicants without an SSN are not blocked; owner to confirm."
+            },
+            {
+              "id": "phone",
+              "label": "Phone Number",
+              "type": "tel",
+              "required": true,
+              "requiredBasis": "inferred",
+              "validation": {
+                "format": "us_phone"
+              }
+            },
+            {
+              "id": "phone_alt",
+              "label": "Alternate Phone",
+              "type": "tel",
+              "required": false,
+              "validation": {
+                "format": "us_phone"
+              }
+            },
+            {
+              "id": "email",
+              "label": "Email Address",
+              "type": "email",
+              "required": true,
+              "requiredBasis": "inferred",
+              "note": "Required because confirmation and status emails depend on it."
+            },
+            {
+              "id": "preferred_contact_method",
+              "label": "Preferred Contact Method",
+              "type": "select",
+              "required": true,
+              "requiredBasis": "inferred",
+              "options": [
+                {
+                  "value": "phone",
+                  "label": "Phone call"
+                },
+                {
+                  "value": "text",
+                  "label": "Text message"
+                },
+                {
+                  "value": "email",
+                  "label": "Email"
+                }
+              ],
+              "note": "Free text in the document; options added."
+            },
+            {
+              "id": "street_address",
+              "label": "Current Street Address",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred",
+              "helpText": "If you are currently unhoused, enter where you can receive mail or write 'None'."
+            },
+            {
+              "id": "city",
+              "label": "City",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred"
+            },
+            {
+              "id": "state",
+              "label": "State",
+              "type": "select",
+              "required": true,
+              "requiredBasis": "inferred",
+              "default": "NC",
+              "options": "US_STATES"
+            },
+            {
+              "id": "zip",
+              "label": "ZIP",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred",
+              "validation": {
+                "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+              }
+            },
+            {
+              "id": "county",
+              "label": "County",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred"
+            },
+            {
+              "id": "time_at_address",
+              "label": "How Long at Current Address?",
+              "type": "text",
+              "required": false,
+              "placeholder": "e.g. 8 months"
+            },
+            {
+              "id": "was_referred",
+              "label": "Were you referred by an agency or case worker?",
+              "type": "radio",
+              "required": true,
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ],
+              "addedControl": true,
+              "requiredBasis": "inferred"
+            },
+            {
+              "id": "case_number",
+              "label": "Case Number / Referral ID",
+              "type": "text",
+              "required": false,
+              "requiredBasis": "document",
+              "showIf": {
+                "field": "was_referred",
+                "op": "eq",
+                "value": "yes"
+              }
+            },
+            {
+              "id": "referring_agency_worker",
+              "label": "Referring Agency or Worker",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "field": "was_referred",
+                "op": "eq",
+                "value": "yes"
+              },
+              "requiredIf": {
+                "field": "was_referred",
+                "op": "eq",
+                "value": "yes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "demographics",
+          "title": "Demographic Information (Optional)",
+          "fields": [
+            {
+              "id": "gender",
+              "label": "Gender",
+              "type": "radio",
+              "required": false,
+              "requiredBasis": "document",
+              "options": [
+                {
+                  "value": "female",
+                  "label": "Female"
+                },
+                {
+                  "value": "male",
+                  "label": "Male"
+                },
+                {
+                  "value": "nonbinary_other",
+                  "label": "Nonbinary / another identity"
+                },
+                {
+                  "value": "prefer_not",
+                  "label": "Prefer not to answer"
+                }
+              ],
+              "note": "Shown as checkboxes in the document; the four gender options are mutually exclusive so a radio is used."
+            },
+            {
+              "id": "household_characteristics",
+              "label": "Check any that apply",
+              "type": "checkbox_group",
+              "required": false,
+              "requiredBasis": "document",
+              "options": [
+                {
+                  "value": "veteran",
+                  "label": "Veteran"
+                },
+                {
+                  "value": "disability",
+                  "label": "Person with a disability"
+                },
+                {
+                  "value": "pregnant",
+                  "label": "Pregnant"
+                },
+                {
+                  "value": "single_parent",
+                  "label": "Single-parent household"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "communication",
+          "title": "Communication and Accessibility",
+          "fields": [
+            {
+              "id": "primary_language",
+              "label": "Primary Language",
+              "type": "text",
+              "required": true,
+              "requiredBasis": "inferred",
+              "default": "English"
+            },
+            {
+              "id": "interpreter_needed",
+              "label": "Interpreter Needed?",
+              "type": "radio",
+              "required": true,
+              "requiredBasis": "inferred",
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ]
+            },
+            {
+              "id": "accommodation_requested",
+              "label": "Reasonable Accommodation Requested",
+              "type": "textarea",
+              "required": false,
+              "maxLength": 1000
+            },
+            {
+              "id": "best_contact_times",
+              "label": "Best Days/Times to Contact",
+              "type": "text",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "emergency_contact",
+          "title": "Emergency Contact",
+          "fields": [
+            {
+              "id": "ec_name",
+              "label": "Name",
+              "type": "text",
+              "required": false,
+              "requiredBasis": "inferred"
+            },
+            {
+              "id": "ec_relationship",
+              "label": "Relationship",
+              "type": "text",
+              "required": false,
+              "requiredIf": {
+                "field": "ec_name",
+                "op": "notEmpty"
+              }
+            },
+            {
+              "id": "ec_phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false,
+              "requiredIf": {
+                "field": "ec_name",
+                "op": "notEmpty"
+              }
+            },
+            {
+              "id": "ec_permission",
+              "label": "Permission to Contact?",
+              "type": "radio",
+              "required": false,
+              "options": [
+                {
+                  "value": "yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "no",
+                  "label": "No"
+                }
+              ],
+              "requiredIf": {
+                "field": "ec_name",
+                "op": "notEmpty"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2_household",
+      "number": 2,
+      "title": "Household Members",
+      "fields": [
+        {
+          "id": "household_members",
+          "label": "Household Members",
+          "type": "repeater",
+          "required": true,
+          "requiredBasis": "inferred",
+          "minItems": 1,
+          "maxItems": 12,
+          "documentRows": 6,
+          "helpText": "List everyone who will live in the home, including yourself.",
+          "itemFields": [
+            {
+              "id": "full_name",
+              "label": "Full Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "age",
+              "label": "Age",
+              "type": "number",
+              "required": true,
+              "validation": {
+                "min": 0,
+                "max": 120
+              }
+            },
+            {
+              "id": "relationship",
+              "label": "Relationship",
+              "type": "select",
+              "required": true,
+              "options": [
+                {
+                  "value": "self",
+                  "label": "Self"
+                },
+                {
+                  "value": "spouse_partner",
+                  "label": "Spouse / Partner"
+                },
+                {
+                  "value": "child",
+                  "label": "Child"
+                },
+                {
+                  "value": "parent",
+                  "label": "Parent"
+                },
+                {
+                  "value": "sibling",
+                  "label": "Sibling"
+                },
+                {
+                  "value": "other_relative",
+                  "label": "Other relative"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ]
+            },
+            {
+              "id": "income_source",
+              "label": "Income Source",
+              "type": "text",
+              "required": false
+            },
+            {
+              "id": "monthly_income",
+              "label": "Monthly Income",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "household_size",
+          "label": "Household size",
+          "type": "computed",
+          "required": false,
+          "formula": "count(household_members)"
+        },
+        {
+          "id": "has_co_applicant",
+          "label": "Is another adult applying with you (co-applicant)?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "addedControl": true,
+          "requiredBasis": "inferred"
+        }
+      ]
+    },
+    {
+      "id": "s3_current_housing",
+      "number": 3,
+      "title": "Current Housing Situation",
+      "fields": [
+        {
+          "id": "current_situation",
+          "label": "Current Housing Situation (check all that apply)",
+          "type": "checkbox_group",
+          "required": true,
+          "requiredBasis": "inferred",
+          "minSelected": 1,
+          "options": [
+            {
+              "value": "renting",
+              "label": "Renting"
+            },
+            {
+              "value": "with_family_friends",
+              "label": "Living with family or friends"
+            },
+            {
+              "value": "shelter_transitional",
+              "label": "Shelter or transitional housing"
+            },
+            {
+              "value": "not_meant_for_habitation",
+              "label": "Place not meant for habitation"
+            },
+            {
+              "value": "facing_eviction",
+              "label": "Facing eviction"
+            },
+            {
+              "value": "lease_ending",
+              "label": "Lease ending / nonrenewal"
+            },
+            {
+              "value": "dv_unsafe",
+              "label": "Domestic violence or unsafe housing"
+            },
+            {
+              "value": "unhoused",
+              "label": "Currently unhoused"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "flags": {
+            "dv_unsafe": "safety_priority",
+            "unhoused": "urgent",
+            "facing_eviction": "urgent",
+            "not_meant_for_habitation": "urgent"
+          }
+        },
+        {
+          "id": "current_situation_other",
+          "label": "Other (describe)",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includes",
+            "value": "other"
+          },
+          "requiredIf": {
+            "field": "current_situation",
+            "op": "includes",
+            "value": "other"
+          }
+        },
+        {
+          "id": "current_landlord",
+          "label": "Current Landlord / Property Manager",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "renting",
+              "facing_eviction",
+              "lease_ending"
+            ]
+          },
+          "requiredIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "renting",
+              "facing_eviction",
+              "lease_ending"
+            ]
+          }
+        },
+        {
+          "id": "current_landlord_contact",
+          "label": "Landlord Phone / Email",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "renting",
+              "facing_eviction",
+              "lease_ending"
+            ]
+          }
+        },
+        {
+          "id": "current_monthly_rent",
+          "label": "Monthly Rent",
+          "type": "currency",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "renting",
+              "facing_eviction",
+              "lease_ending"
+            ]
+          },
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD"
+        },
+        {
+          "id": "amount_past_due",
+          "label": "Amount Past Due",
+          "type": "currency",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "renting",
+              "facing_eviction",
+              "lease_ending"
+            ]
+          },
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD"
+        },
+        {
+          "id": "eviction_moveout_date",
+          "label": "Eviction or Move-Out Date",
+          "type": "date",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "facing_eviction",
+              "lease_ending"
+            ]
+          },
+          "requiredIf": {
+            "field": "current_situation",
+            "op": "includesAny",
+            "value": [
+              "facing_eviction",
+              "lease_ending"
+            ]
+          }
+        },
+        {
+          "id": "court_date_file_number",
+          "label": "Court Date / File Number",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "current_situation",
+            "op": "includes",
+            "value": "facing_eviction"
+          },
+          "note": "Document has one combined field; engineering may split into court_date (date) + court_file_number (text)."
+        },
+        {
+          "id": "reason_housing_needed",
+          "label": "Reason Housing Is Needed",
+          "type": "textarea",
+          "required": true,
+          "requiredBasis": "inferred",
+          "maxLength": 2000
+        },
+        {
+          "id": "steps_taken",
+          "label": "Steps Already Taken to Secure Housing",
+          "type": "textarea",
+          "required": true,
+          "requiredBasis": "inferred",
+          "maxLength": 2000
+        }
+      ]
+    },
+    {
+      "id": "s4_location_request",
+      "number": 4,
+      "title": "Housing Location Request",
+      "fields": [
+        {
+          "id": "housing_types",
+          "label": "Type of housing you are looking for",
+          "type": "checkbox_group",
+          "required": false,
+          "requiredBasis": "inferred",
+          "options": [
+            {
+              "value": "apartment",
+              "label": "Apartment"
+            },
+            {
+              "value": "house",
+              "label": "House"
+            },
+            {
+              "value": "room_rental",
+              "label": "Room rental"
+            },
+            {
+              "value": "accessible_unit",
+              "label": "Accessible unit"
+            },
+            {
+              "value": "subsidized",
+              "label": "Subsidized housing"
+            },
+            {
+              "value": "income_based",
+              "label": "Income-based housing"
+            },
+            {
+              "value": "rapid_rehousing",
+              "label": "Rapid rehousing referral"
+            },
+            {
+              "value": "psh",
+              "label": "Permanent supportive housing referral"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "id": "housing_types_other",
+          "label": "Other (describe)",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "housing_types",
+            "op": "includes",
+            "value": "other"
+          },
+          "requiredIf": {
+            "field": "housing_types",
+            "op": "includes",
+            "value": "other"
+          }
+        },
+        {
+          "id": "preferred_city_county",
+          "label": "Preferred City / County",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "areas_considered",
+          "label": "Areas You Can Consider",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "max_affordable_rent",
+          "label": "Maximum Affordable Monthly Rent",
+          "type": "currency",
+          "required": true,
+          "requiredBasis": "inferred",
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD"
+        },
+        {
+          "id": "bedrooms_needed",
+          "label": "Number of Bedrooms Needed",
+          "type": "select",
+          "required": true,
+          "requiredBasis": "inferred",
+          "options": [
+            {
+              "value": "studio",
+              "label": "Studio"
+            },
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5_plus",
+              "label": "5+"
+            }
+          ]
+        },
+        {
+          "id": "desired_move_in",
+          "label": "Desired Move-In Date",
+          "type": "date",
+          "required": false,
+          "validation": {
+            "minDate": "today"
+          }
+        },
+        {
+          "id": "transportation_available",
+          "label": "Transportation Available?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "housing_barriers",
+          "label": "Housing Barriers (credit, eviction, criminal history, income, etc.)",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 2000
+        },
+        {
+          "id": "access_safety_location_needs",
+          "label": "Accessibility / Safety / Location Needs",
+          "type": "textarea",
+          "required": false,
+          "maxLength": 2000
+        },
+        {
+          "id": "location_ack_text",
+          "label": "Housing Location Acknowledgment",
+          "type": "content_block",
+          "required": false,
+          "text": "Favor From Him Inc. may provide listings, referrals, contact information, advocacy, and coordination. The applicant is responsible for contacting properties, completing rental applications, attending appointments, providing truthful information, and complying with each housing provider's screening requirements. Favor From Him Inc. does not own or control rental units and cannot require a landlord to approve an applicant."
+        },
+        {
+          "id": "location_ack",
+          "label": "I have read and understand the Housing Location Acknowledgment.",
+          "type": "checkbox",
+          "required": true,
+          "addedControl": true,
+          "requiredBasis": "inferred"
+        }
+      ]
+    },
+    {
+      "id": "s5_income_expenses",
+      "number": 5,
+      "title": "Income, Employment, and Monthly Expenses",
+      "groups": [
+        {
+          "id": "income",
+          "title": null,
+          "fields": [
+            {
+              "id": "income_sources",
+              "label": "Sources of household income (check all that apply)",
+              "type": "checkbox_group",
+              "required": true,
+              "requiredBasis": "inferred",
+              "minSelected": 1,
+              "exclusiveOption": "none",
+              "options": [
+                {
+                  "value": "wages",
+                  "label": "Employment wages"
+                },
+                {
+                  "value": "ss_ssi_ssdi",
+                  "label": "Social Security / SSI / SSDI"
+                },
+                {
+                  "value": "unemployment",
+                  "label": "Unemployment"
+                },
+                {
+                  "value": "child_support",
+                  "label": "Child support"
+                },
+                {
+                  "value": "tanf_work_first",
+                  "label": "TANF / Work First"
+                },
+                {
+                  "value": "veterans",
+                  "label": "Veterans benefits"
+                },
+                {
+                  "value": "retirement_pension",
+                  "label": "Retirement / pension"
+                },
+                {
+                  "value": "self_employment",
+                  "label": "Self-employment"
+                },
+                {
+                  "value": "none",
+                  "label": "No current income"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ]
+            },
+            {
+              "id": "income_sources_other",
+              "label": "Other (describe)",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "field": "income_sources",
+                "op": "includes",
+                "value": "other"
+              },
+              "requiredIf": {
+                "field": "income_sources",
+                "op": "includes",
+                "value": "other"
+              }
+            },
+            {
+              "id": "employer_source",
+              "label": "Employer / Source of Income",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              },
+              "requiredIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              }
+            },
+            {
+              "id": "job_title_benefit",
+              "label": "Job Title / Type of Benefit",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              }
+            },
+            {
+              "id": "employment_start",
+              "label": "Start Date / Length of Employment",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "field": "income_sources",
+                "op": "includesAny",
+                "value": [
+                  "wages",
+                  "self_employment"
+                ]
+              }
+            },
+            {
+              "id": "gross_monthly_income",
+              "label": "Gross Monthly Income",
+              "type": "currency",
+              "required": false,
+              "showIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              },
+              "requiredIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              },
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "net_monthly_income",
+              "label": "Net Monthly Income",
+              "type": "currency",
+              "required": false,
+              "showIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              },
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "pay_frequency",
+              "label": "Pay Frequency",
+              "type": "select",
+              "required": false,
+              "showIf": {
+                "not": {
+                  "field": "income_sources",
+                  "op": "includes",
+                  "value": "none"
+                }
+              },
+              "options": [
+                {
+                  "value": "weekly",
+                  "label": "Weekly"
+                },
+                {
+                  "value": "biweekly",
+                  "label": "Every two weeks"
+                },
+                {
+                  "value": "semimonthly",
+                  "label": "Twice a month"
+                },
+                {
+                  "value": "monthly",
+                  "label": "Monthly"
+                },
+                {
+                  "value": "irregular",
+                  "label": "Irregular"
+                }
+              ]
+            },
+            {
+              "id": "other_household_income",
+              "label": "Other Household Income",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "total_household_monthly_income",
+              "label": "Total Household Monthly Income",
+              "type": "currency",
+              "required": true,
+              "requiredBasis": "inferred",
+              "default": {
+                "formula": "gross_monthly_income + other_household_income"
+              },
+              "editable": true,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "id": "expenses",
+          "title": "Monthly Household Expense Summary",
+          "layout": "two_column_grid",
+          "fields": [
+            {
+              "id": "exp_rent_mortgage",
+              "label": "Rent / mortgage",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_electric",
+              "label": "Electric",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_water_sewer",
+              "label": "Water / sewer",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_gas_heating",
+              "label": "Gas / heating",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_food",
+              "label": "Food",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_transportation",
+              "label": "Transportation",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_childcare",
+              "label": "Childcare",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_medical",
+              "label": "Medical / prescriptions",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_phone_internet",
+              "label": "Phone / internet",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_debt",
+              "label": "Debt payments",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_other",
+              "label": "Other",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "exp_total",
+              "label": "Total monthly expenses",
+              "type": "computed",
+              "required": false,
+              "formula": "sum(exp_rent_mortgage..exp_other)",
+              "format": "currency"
+            }
+          ]
+        },
+        {
+          "id": "benefits",
+          "title": "Benefits and Support Currently Received",
+          "fields": [
+            {
+              "id": "benefits_received",
+              "label": "Benefits and support currently received",
+              "type": "checkbox_group",
+              "required": true,
+              "requiredBasis": "inferred",
+              "minSelected": 1,
+              "exclusiveOption": "none",
+              "options": [
+                {
+                  "value": "snap",
+                  "label": "SNAP / food assistance"
+                },
+                {
+                  "value": "medicaid_medicare",
+                  "label": "Medicaid / Medicare"
+                },
+                {
+                  "value": "hcv",
+                  "label": "Housing Choice Voucher"
+                },
+                {
+                  "value": "public_housing",
+                  "label": "Public housing"
+                },
+                {
+                  "value": "childcare_subsidy",
+                  "label": "Childcare subsidy"
+                },
+                {
+                  "value": "voc_rehab",
+                  "label": "Vocational rehabilitation"
+                },
+                {
+                  "value": "probation_parole",
+                  "label": "Probation / parole services"
+                },
+                {
+                  "value": "case_management",
+                  "label": "Case management"
+                },
+                {
+                  "value": "none",
+                  "label": "None"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ]
+            },
+            {
+              "id": "benefits_other",
+              "label": "Other (describe)",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "field": "benefits_received",
+                "op": "includes",
+                "value": "other"
+              },
+              "requiredIf": {
+                "field": "benefits_received",
+                "op": "includes",
+                "value": "other"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_financial",
+      "number": 6,
+      "title": "Financial Assistance Requested",
+      "fields": [
+        {
+          "id": "financial_types",
+          "label": "Financial assistance requested",
+          "type": "checkbox_group",
+          "required": false,
+          "requiredBasis": "inferred",
+          "helpText": "Leave blank if you only need housing-search help or referrals.",
+          "options": [
+            {
+              "value": "security_deposit",
+              "label": "Security deposit"
+            },
+            {
+              "value": "first_month_rent",
+              "label": "First month's rent"
+            },
+            {
+              "value": "utility_deposit",
+              "label": "Utility deposit / connection"
+            },
+            {
+              "value": "utility_reconnection",
+              "label": "Utility reconnection"
+            },
+            {
+              "value": "application_fee",
+              "label": "Rental application fee (if allowable)"
+            },
+            {
+              "value": "other",
+              "label": "Other eligible housing cost"
+            }
+          ],
+          "prefillFrom": {
+            "field": "assistance_requested",
+            "map": {
+              "security_deposit": "security_deposit",
+              "first_month_rent": "first_month_rent",
+              "utility_deposit": "utility_deposit",
+              "utility_reconnection": "utility_reconnection"
+            }
+          }
+        },
+        {
+          "id": "financial_other",
+          "label": "Other eligible housing cost (describe)",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "includes",
+            "value": "other"
+          },
+          "requiredIf": {
+            "field": "financial_types",
+            "op": "includes",
+            "value": "other"
+          }
+        },
+        {
+          "id": "financial_line_items",
+          "label": "Amounts requested",
+          "type": "repeater",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "notEmpty"
+          },
+          "requiredIf": {
+            "field": "financial_types",
+            "op": "notEmpty"
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "seedFrom": "financial_types",
+          "itemFields": [
+            {
+              "id": "assistance_type",
+              "label": "Assistance Type",
+              "type": "select",
+              "required": true,
+              "optionsFrom": "financial_types"
+            },
+            {
+              "id": "amount_requested",
+              "label": "Amount Requested",
+              "type": "currency",
+              "required": true,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "payee",
+              "label": "Provider / Payee",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "account_reference",
+              "label": "Account or Reference No.",
+              "type": "text",
+              "required": false,
+              "sensitive": true
+            }
+          ]
+        },
+        {
+          "id": "total_requested",
+          "label": "Total requested",
+          "type": "computed",
+          "required": false,
+          "formula": "sum(financial_line_items.amount_requested)",
+          "format": "currency"
+        }
+      ]
+    },
+    {
+      "id": "s7_proposed_housing",
+      "number": 7,
+      "title": "Proposed Housing and Landlord Information",
+      "showIf": {
+        "field": "financial_types",
+        "op": "includesAny",
+        "value": [
+          "security_deposit",
+          "first_month_rent",
+          "application_fee",
+          "other"
+        ]
+      },
+      "helpText": "Fill this in if you already have a unit in mind. If you have not found one yet, check the box below.",
+      "fields": [
+        {
+          "id": "no_unit_yet",
+          "label": "I have not identified a unit yet",
+          "type": "checkbox",
+          "required": false,
+          "addedControl": true
+        },
+        {
+          "id": "prop_name",
+          "label": "Property Name",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_landlord",
+          "label": "Landlord / Property Manager",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_address",
+          "label": "Property Address",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_city_state_zip",
+          "label": "City / State / ZIP",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_landlord_phone",
+          "label": "Landlord Phone",
+          "type": "tel",
+          "required": true,
+          "requiredBasis": "inferred",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_landlord_email",
+          "label": "Landlord Email",
+          "type": "email",
+          "required": false,
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_monthly_rent",
+          "label": "Monthly Rent",
+          "type": "currency",
+          "required": true,
+          "requiredBasis": "inferred",
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_security_deposit",
+          "label": "Security Deposit",
+          "type": "currency",
+          "required": false,
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_application_fee",
+          "label": "Application Fee",
+          "type": "currency",
+          "required": false,
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_move_in",
+          "label": "Proposed Move-In Date",
+          "type": "date",
+          "required": false,
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_lease_term",
+          "label": "Lease Term",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "month_to_month",
+              "label": "Month-to-month"
+            },
+            {
+              "value": "6",
+              "label": "6 months"
+            },
+            {
+              "value": "12",
+              "label": "12 months"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_unit_size",
+          "label": "Unit Size / Bedrooms",
+          "type": "text",
+          "required": false,
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_approved",
+          "label": "Has Applicant Been Approved?",
+          "type": "radio",
+          "required": true,
+          "requiredBasis": "inferred",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "pending",
+              "label": "Pending"
+            }
+          ],
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_written_approval",
+          "label": "Written Approval Attached?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ],
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          },
+          "requiredIf": {
+            "field": "prop_approved",
+            "op": "eq",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "prop_amount_due",
+          "label": "Amount Due Before Move-In",
+          "type": "currency",
+          "required": false,
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD",
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        },
+        {
+          "id": "prop_payment_deadline",
+          "label": "Payment Deadline",
+          "type": "date",
+          "required": false,
+          "flags": {
+            "withinDays7": "urgent"
+          },
+          "showIf": {
+            "field": "no_unit_yet",
+            "op": "neq",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "s8_utilities",
+      "number": 8,
+      "title": "Utility Provider Information",
+      "showIf": {
+        "field": "financial_types",
+        "op": "includesAny",
+        "value": [
+          "utility_deposit",
+          "utility_reconnection"
+        ]
+      },
+      "fields": [
+        {
+          "id": "utilities",
+          "label": "Utility accounts",
+          "type": "repeater",
+          "required": true,
+          "minItems": 1,
+          "maxItems": 4,
+          "requiredBasis": "inferred",
+          "note": "Document shows one block with a utility-type checkbox; a repeater lets an applicant list electric and water separately.",
+          "itemFields": [
+            {
+              "id": "utility_type",
+              "label": "Utility Type",
+              "type": "radio",
+              "required": true,
+              "options": [
+                {
+                  "value": "electric",
+                  "label": "Electric"
+                },
+                {
+                  "value": "water",
+                  "label": "Water"
+                },
+                {
+                  "value": "gas",
+                  "label": "Gas"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ]
+            },
+            {
+              "id": "utility_type_other",
+              "label": "Other utility (describe)",
+              "type": "text",
+              "required": false,
+              "showIf": {
+                "field": "utility_type",
+                "op": "eq",
+                "value": "other"
+              }
+            },
+            {
+              "id": "service_address",
+              "label": "Service Address",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "provider_name",
+              "label": "Provider Name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "provider_phone",
+              "label": "Provider Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "id": "account_number",
+              "label": "Account Number",
+              "type": "text",
+              "required": false,
+              "sensitive": true
+            },
+            {
+              "id": "name_on_account",
+              "label": "Name on Account",
+              "type": "text",
+              "required": false
+            },
+            {
+              "id": "deposit_connection_amount",
+              "label": "Deposit / Connection Amount",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "past_due_reconnection_amount",
+              "label": "Past-Due / Reconnection Amount",
+              "type": "currency",
+              "required": false,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "total_amount_requested",
+              "label": "Total Amount Requested",
+              "type": "currency",
+              "required": true,
+              "min": 0,
+              "step": 0.01,
+              "currency": "USD"
+            },
+            {
+              "id": "shutoff_deadline",
+              "label": "Payment Deadline / Shutoff Date",
+              "type": "date",
+              "required": false,
+              "flags": {
+                "withinDays7": "urgent"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9_documents",
+      "number": 9,
+      "title": "Required Documentation Checklist",
+      "notice": "Do not submit original documents. Favor From Him Inc. may request additional information and may independently verify landlords, properties, utilities, income, household composition, and amounts due. Submission of documents does not guarantee approval.",
+      "submissionRule": "Applicant may submit without every upload; missing required uploads set status to 'info_requested' instead of blocking submission. Owner to confirm.",
+      "fields": [
+        {
+          "id": "doc_photo_id",
+          "label": "Government-issued photo identification",
+          "type": "file",
+          "required": true,
+          "requiredBasis": "inferred",
+          "sensitive": true,
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_household_ids",
+          "label": "Social Security cards or identity documents for household",
+          "type": "file",
+          "required": false,
+          "sensitive": true,
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_income_30d",
+          "label": "Proof of household income for the most recent 30 days",
+          "type": "file",
+          "required": false,
+          "requiredIf": {
+            "not": {
+              "field": "income_sources",
+              "op": "includes",
+              "value": "none"
+            }
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_benefit_letters",
+          "label": "Benefit award letters, if applicable",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "not": {
+              "field": "benefits_received",
+              "op": "includes",
+              "value": "none"
+            }
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_housing_status",
+          "label": "Current lease, notice to vacate, eviction notice, or shelter verification",
+          "type": "file",
+          "required": true,
+          "requiredBasis": "inferred",
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_rental_approval",
+          "label": "Written rental approval or proposed lease",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "includesAny",
+            "value": [
+              "security_deposit",
+              "first_month_rent",
+              "application_fee",
+              "other"
+            ]
+          },
+          "requiredIf": {
+            "field": "prop_written_approval",
+            "op": "eq",
+            "value": "yes"
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_landlord_w9",
+          "label": "Landlord W-9 and payment instructions, if requested",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "includesAny",
+            "value": [
+              "security_deposit",
+              "first_month_rent",
+              "application_fee",
+              "other"
+            ]
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_landlord_statement",
+          "label": "Itemized landlord statement showing amount due",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "includesAny",
+            "value": [
+              "security_deposit",
+              "first_month_rent",
+              "application_fee",
+              "other"
+            ]
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_utility_bill",
+          "label": "Utility bill or official provider statement",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "field": "financial_types",
+            "op": "includesAny",
+            "value": [
+              "utility_deposit",
+              "utility_reconnection"
+            ]
+          },
+          "requiredIf": {
+            "field": "financial_types",
+            "op": "includesAny",
+            "value": [
+              "utility_deposit",
+              "utility_reconnection"
+            ]
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_hardship",
+          "label": "Proof of crisis or hardship",
+          "type": "file",
+          "required": false,
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_referral",
+          "label": "Referral or case-management documentation",
+          "type": "file",
+          "required": false,
+          "showIf": {
+            "field": "was_referred",
+            "op": "eq",
+            "value": "yes"
+          },
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5
+        },
+        {
+          "id": "doc_other",
+          "label": "Other documents requested during review",
+          "type": "file",
+          "required": false,
+          "accept": [
+            ".pdf",
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic"
+          ],
+          "maxFileMB": 10,
+          "maxFiles": 5,
+          "note": "Also reachable from the 'info requested' email link after submission."
+        }
+      ]
+    },
+    {
+      "id": "s10_authorization",
+      "number": 10,
+      "title": "Authorization to Verify and Coordinate Services",
+      "intro": "I authorize Favor From Him Inc., its authorized staff, and approved service partners to contact and exchange information with landlords, property managers, utility providers, employers, benefit agencies, referring organizations, case managers, shelters, and other relevant providers for the limited purposes of:",
+      "fields": [
+        {
+          "id": "auth_purposes",
+          "label": "Authorized purposes",
+          "type": "checkbox_group",
+          "required": true,
+          "requiredBasis": "inferred",
+          "minSelected": 6,
+          "note": "All six must be checked; the outro says refusing authorization may prevent review. Owner may relax to minSelected=1.",
+          "options": [
+            {
+              "value": "verify_identity",
+              "label": "Verifying my identity, household, income, housing circumstances, and eligibility"
+            },
+            {
+              "value": "confirm_rental",
+              "label": "Confirming rental approval, lease terms, balances, deadlines, and payment information"
+            },
+            {
+              "value": "locate_housing",
+              "label": "Locating housing and coordinating referrals or supportive services"
+            },
+            {
+              "value": "prevent_duplicate",
+              "label": "Preventing duplicate assistance, fraud, or improper payment"
+            },
+            {
+              "value": "outcomes",
+              "label": "Evaluating and documenting program outcomes"
+            },
+            {
+              "value": "direct_payment",
+              "label": "Making direct payment to a verified landlord, property manager, or utility provider if approved"
+            }
+          ]
+        },
+        {
+          "id": "auth_outro",
+          "label": "",
+          "type": "content_block",
+          "required": false,
+          "text": "This authorization remains effective for 12 months from the date signed unless I revoke it earlier in writing. Revocation will not affect information already obtained or actions already taken. I understand that refusing authorization may prevent Favor From Him Inc. from completing the review or coordinating assistance."
+        }
+      ],
+      "derived": {
+        "authorization_expires_at": "signed_at + 12 months"
+      }
+    },
+    {
+      "id": "s11_privacy",
+      "number": 11,
+      "title": "Privacy and Confidentiality Notice",
+      "fields": [
+        {
+          "id": "privacy_text",
+          "label": "",
+          "type": "content_block",
+          "required": false,
+          "text": "Favor From Him Inc. will use reasonable safeguards to protect applicant information and will limit disclosure to information needed for program review, referrals, verification, payment, reporting, legal compliance, or safety. This organization is not necessarily a HIPAA-covered entity. Information may be disclosed when required by law or when necessary to address a serious and immediate safety concern."
+        },
+        {
+          "id": "privacy_ack",
+          "label": "I have read the Privacy and Confidentiality Notice.",
+          "type": "checkbox",
+          "required": true,
+          "addedControl": true,
+          "requiredBasis": "inferred"
+        }
+      ]
+    },
+    {
+      "id": "s12_certification",
+      "number": 12,
+      "title": "Applicant Certification and Agreement",
+      "fields": [
+        {
+          "id": "cert_true",
+          "label": "I certify that the information and documents I provided are true, complete, and accurate to the best of my knowledge.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_no_guarantee",
+          "label": "I understand that this application does not guarantee housing placement, financial assistance, payment, or continued services.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_resources",
+          "label": "I understand that resources and referrals may be made available even when direct financial assistance or placement is unavailable.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_funding_limited",
+          "label": "I understand that funding is limited and may be restricted by geography, household eligibility, expense type, landlord requirements, or grant conditions.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_report_changes",
+          "label": "I agree to promptly report changes in my address, household, income, housing approval, amount due, or assistance received from another source.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_direct_payment",
+          "label": "I understand that approved funds will be paid directly to a verified landlord, property manager, or utility provider and will not be paid directly to me.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_third_party",
+          "label": "I understand that Favor From Him Inc. is not responsible for the condition, safety, management, approval decision, or actions of any property or third-party provider.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "cert_conduct",
+          "label": "I understand that threatening, abusive, fraudulent, or repeatedly disruptive conduct may result in restricted communication or closure of my application, consistent with safety and program policy.",
+          "type": "checkbox",
+          "required": true,
+          "requiredBasis": "inferred"
+        }
+      ]
+    },
+    {
+      "id": "s13_signatures",
+      "number": 13,
+      "title": "Signatures",
+      "fields": [
+        {
+          "id": "applicant_signature",
+          "label": "Applicant Signature",
+          "type": "signature",
+          "required": true,
+          "requiredBasis": "inferred",
+          "mode": "typed_full_name_or_drawn",
+          "mustMatch": "legal_first_name + ' ' + legal_last_name (case-insensitive)",
+          "esignConsentText": "By typing my name I agree this is my electronic signature."
+        },
+        {
+          "id": "applicant_signature_date",
+          "label": "Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "readOnly": true
+        },
+        {
+          "id": "co_applicant_signature",
+          "label": "Co-Applicant Signature",
+          "type": "signature",
+          "required": false,
+          "showIf": {
+            "field": "has_co_applicant",
+            "op": "eq",
+            "value": "yes"
+          },
+          "requiredIf": {
+            "field": "has_co_applicant",
+            "op": "eq",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "co_applicant_signature_date",
+          "label": "Date",
+          "type": "date",
+          "required": false,
+          "default": "today",
+          "readOnly": true,
+          "showIf": {
+            "field": "has_co_applicant",
+            "op": "eq",
+            "value": "yes"
+          }
+        },
+        {
+          "id": "printed_name",
+          "label": "Printed Name",
+          "type": "text",
+          "required": true,
+          "default": {
+            "formula": "legal_first_name + ' ' + legal_last_name"
+          }
+        },
+        {
+          "id": "preferred_contact_number",
+          "label": "Preferred Contact Number",
+          "type": "tel",
+          "required": true,
+          "default": {
+            "formula": "phone"
+          }
+        }
+      ],
+      "capture": [
+        "signed_at (server UTC timestamp)",
+        "ip_address",
+        "user_agent"
+      ]
+    },
+    {
+      "id": "s14_referral",
+      "number": 14,
+      "title": "Referral Information (If Referred by an Agency)",
+      "showIf": {
+        "field": "was_referred",
+        "op": "eq",
+        "value": "yes"
+      },
+      "completedBy": "Referring worker; may be filled by applicant on the worker's behalf",
+      "fields": [
+        {
+          "id": "ref_agency",
+          "label": "Agency / Organization",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred",
+          "default": {
+            "formula": "referring_agency_worker"
+          }
+        },
+        {
+          "id": "ref_worker_name_title",
+          "label": "Worker Name and Title",
+          "type": "text",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "ref_phone",
+          "label": "Phone",
+          "type": "tel",
+          "required": true,
+          "requiredBasis": "inferred"
+        },
+        {
+          "id": "ref_email",
+          "label": "Email",
+          "type": "email",
+          "required": true,
+          "requiredBasis": "inferred",
+          "note": "Required so the referral-worker copy of status emails can be sent."
+        },
+        {
+          "id": "ref_services_provided",
+          "label": "Services Currently Provided",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "id": "ref_immediate_need",
+          "label": "Applicant's Immediate Housing Need",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "id": "ref_other_funding_contacted",
+          "label": "Other Funding Sources Contacted",
+          "type": "textarea",
+          "required": false
+        },
+        {
+          "id": "ref_amount_committed",
+          "label": "Amount Committed by Other Sources",
+          "type": "currency",
+          "required": false,
+          "min": 0,
+          "step": 0.01,
+          "currency": "USD"
+        },
+        {
+          "id": "ref_worker_signature",
+          "label": "Referral Worker Signature",
+          "type": "signature",
+          "required": false,
+          "note": "Optional on the public form; can be collected later via a signed link emailed to ref_email."
+        },
+        {
+          "id": "ref_worker_signature_date",
+          "label": "Date",
+          "type": "date",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "officeUseOnly": {
+    "id": "s15_office_use",
+    "number": 15,
+    "title": "For Office Use Only",
+    "renderIn": "owner_portal_only",
+    "note": "Never rendered on the public form. Maps to the applications/status tables described in the spec.",
+    "fields": [
+      {
+        "id": "verification_checklist",
+        "label": "Verification checklist",
+        "type": "checkbox_group",
+        "required": false,
+        "options": [
+          {
+            "value": "received",
+            "label": "Application received"
+          },
+          {
+            "value": "identity",
+            "label": "Identity verified"
+          },
+          {
+            "value": "income",
+            "label": "Income verified"
+          },
+          {
+            "value": "crisis",
+            "label": "Housing crisis verified"
+          },
+          {
+            "value": "landlord",
+            "label": "Landlord verified"
+          },
+          {
+            "value": "property",
+            "label": "Property / unit verified"
+          },
+          {
+            "value": "utility",
+            "label": "Utility verified"
+          },
+          {
+            "value": "duplicate_checked",
+            "label": "Duplicate assistance checked"
+          },
+          {
+            "value": "docs_complete",
+            "label": "Required documents complete"
+          },
+          {
+            "value": "info_requested",
+            "label": "Additional information requested"
+          }
+        ]
+      },
+      {
+        "id": "date_received",
+        "label": "Date Received",
+        "type": "datetime",
+        "required": true,
+        "default": "submitted_at",
+        "readOnly": true
+      },
+      {
+        "id": "tracking_number",
+        "label": "Tracking / Case Number",
+        "type": "text",
+        "required": true,
+        "default": "auto: FFH-2627-#####",
+        "readOnly": true
+      },
+      {
+        "id": "assigned_staff",
+        "label": "Assigned Staff Member",
+        "type": "select",
+        "required": false,
+        "optionsFrom": "owner_users"
+      },
+      {
+        "id": "funding_source",
+        "label": "Funding Source",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "eligibility",
+        "label": "Eligibility Determination",
+        "type": "radio",
+        "required": false,
+        "options": [
+          {
+            "value": "eligible",
+            "label": "Eligible"
+          },
+          {
+            "value": "ineligible",
+            "label": "Ineligible"
+          },
+          {
+            "value": "pending",
+            "label": "Pending"
+          }
+        ]
+      },
+      {
+        "id": "decision_date",
+        "label": "Decision Date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "location_outcome",
+        "label": "Housing Location Outcome",
+        "type": "radio",
+        "required": false,
+        "options": [
+          {
+            "value": "referred",
+            "label": "Referred"
+          },
+          {
+            "value": "located",
+            "label": "Located"
+          },
+          {
+            "value": "pending",
+            "label": "Pending"
+          },
+          {
+            "value": "closed",
+            "label": "Closed"
+          }
+        ]
+      },
+      {
+        "id": "financial_outcome",
+        "label": "Financial Assistance",
+        "type": "radio",
+        "required": false,
+        "options": [
+          {
+            "value": "approved",
+            "label": "Approved"
+          },
+          {
+            "value": "denied",
+            "label": "Denied"
+          },
+          {
+            "value": "waitlisted",
+            "label": "Waitlisted"
+          }
+        ]
+      },
+      {
+        "id": "approved_payee",
+        "label": "Approved Payee",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "approved_amount",
+        "label": "Approved Amount",
+        "type": "currency",
+        "required": false,
+        "min": 0,
+        "step": 0.01,
+        "currency": "USD"
+      },
+      {
+        "id": "payment_method_confirmation",
+        "label": "Payment Method / Confirmation Number",
+        "type": "text",
+        "required": false
+      },
+      {
+        "id": "payment_date",
+        "label": "Payment Date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "resources_provided",
+        "label": "Resources / Referrals Provided",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "id": "denial_reason",
+        "label": "Reason for Denial, Waitlist, or Closure",
+        "type": "textarea",
+        "required": false,
+        "requiredIf": {
+          "any": [
+            {
+              "field": "financial_outcome",
+              "op": "in",
+              "value": [
+                "denied",
+                "waitlisted"
+              ]
+            },
+            {
+              "field": "location_outcome",
+              "op": "eq",
+              "value": "closed"
+            }
+          ]
+        }
+      },
+      {
+        "id": "staff_signature",
+        "label": "Staff Signature",
+        "type": "signature",
+        "required": false,
+        "mode": "portal_user_stamp"
+      },
+      {
+        "id": "staff_signature_date",
+        "label": "Date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "ceo_approval",
+        "label": "Founder/CEO or Authorized Approval",
+        "type": "signature",
+        "required": false,
+        "mode": "portal_user_stamp",
+        "requiredIf": {
+          "field": "financial_outcome",
+          "op": "eq",
+          "value": "approved"
+        },
+        "note": "Per Final Review Reminder: approval must be documented before any promise or commitment is made."
+      },
+      {
+        "id": "ceo_approval_date",
+        "label": "Date",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "finalReviewReminder": "Approval must be documented before any promise or commitment is made. No staff member, volunteer, partner, landlord, or referring agency may guarantee placement or payment on behalf of Favor From Him Inc."
+  },
+  "globalRules": {
+    "oneApplicationPerHousehold": {
+      "source": "Protocol #1",
+      "check": "On submit, look for an existing non-withdrawn application in the same assistancePeriod matching (lower(email)) OR (normalized phone) OR (lower(legal_last_name) + date_of_birth). On match: block with a kind message and notify the owner (duplicate_attempt event).",
+      "message": "It looks like your household already has an application for the 2026–27 period. You don't need to apply again—we'll be in touch about your existing application."
+    },
+    "priorityFlags": "Compute priority = 'safety' if dv_unsafe; 'urgent' if unhoused/not_meant_for_habitation/facing_eviction or any payment/shutoff deadline within 7 days; else 'standard'. Review order stays first-received within a priority, per Protocol #3.",
+    "autosave": "Save a draft to localStorage on each step (never the file uploads or SSN); clear on submit.",
+    "progress": "Show step N of 14 with the step titles; hidden conditional steps are skipped in the count.",
+    "spamProtection": "Honeypot field + server-side rate limit (5 submissions / IP / hour) + optional Cloudflare Turnstile."
+  }
+}
