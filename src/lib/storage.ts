@@ -15,7 +15,8 @@ function s3() {
     client = new S3Client({
       region: process.env.S3_REGION ?? "auto",
       endpoint: process.env.S3_ENDPOINT || undefined,
-      forcePathStyle: !!process.env.S3_ENDPOINT,
+      // Railway Buckets and AWS use virtual-host style; set S3_FORCE_PATH_STYLE=true for MinIO-style hosts.
+      forcePathStyle: process.env.S3_FORCE_PATH_STYLE === "true",
       credentials: {
         accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "",
         secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? "",
@@ -36,6 +37,11 @@ export const ALLOWED_MIME: Record<string, string> = {
   "image/heif": ".heic",
 };
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+/** Server-side upload (the browser sends the file to our API, never straight to the bucket: no bucket CORS needed). */
+export async function putObject(key: string, mime: string, body: Buffer) {
+  await s3().send(new PutObjectCommand({ Bucket: bucket(), Key: key, ContentType: mime, ContentLength: body.length, Body: body }));
+}
 
 export async function presignUpload(key: string, mime: string, size: number) {
   const cmd = new PutObjectCommand({ Bucket: bucket(), Key: key, ContentType: mime, ContentLength: size });

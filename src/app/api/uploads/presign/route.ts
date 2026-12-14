@@ -4,9 +4,9 @@ import { db } from "@/lib/db";
 import { config } from "@/lib/config";
 import { clientIp } from "@/lib/audit";
 import { rateLimit } from "@/lib/ratelimit";
-import { randomToken, sha256 } from "@/lib/crypto";
+import { hmac, randomToken, sha256 } from "@/lib/crypto";
 import { allFields } from "@/lib/form/logic";
-import { ALLOWED_MIME, MAX_FILE_BYTES, presignUpload, storageConfigured } from "@/lib/storage";
+import { ALLOWED_MIME, MAX_FILE_BYTES } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +58,8 @@ export async function POST(req: Request) {
     },
   });
 
-  // Dev mode (no bucket configured): upload to a local handler instead.
-  const url = storageConfigured() ? await presignUpload(key, mime, size) : `/api/uploads/dev/${file.id}`;
+  // The browser PUTs the bytes to our own API, which stores them in the private bucket.
+  // The signature ties this one-time URL to this file record.
+  const url = `/api/uploads/put/${file.id}?sig=${hmac(`upload:${file.id}`)}`;
   return NextResponse.json({ fileId: file.id, url, headers: { "Content-Type": mime } });
 }
