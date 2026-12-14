@@ -37,7 +37,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     await mkdir(DEV_UPLOAD_DIR, { recursive: true });
     await writeFile(path.join(DEV_UPLOAD_DIR, file.id), body);
   } else {
-    console.error(JSON.stringify({ level: "error", event: "upload.no_storage", fileId: file.id }));
+    console.error(JSON.stringify({ message: "upload.no_storage · bucket not configured", level: "error", event: "upload.no_storage", fileId: file.id }));
     return NextResponse.json({ error: "Uploads are not available right now. Please try again later." }, { status: 503 });
   }
   await db.applicationFile.update({ where: { id: file.id }, data: { sizeBytes: body.length } });

@@ -17,7 +17,9 @@ import { deliver, EmailSendError } from "./send";
 
 /** One JSON line per outcome, so hosting logs (Railway, etc.) can be searched and alerted on. */
 function log(level: "info" | "warn" | "error", event: string, data: Record<string, unknown>) {
-  const line = JSON.stringify({ level, event, at: new Date().toISOString(), ...data });
+  // `message` is what Railway (and most log viewers) show as the line's text.
+  const summary = [event, data.workflow, data.code, data.error].filter(Boolean).join(" · ");
+  const line = JSON.stringify({ message: summary, level, event, at: new Date().toISOString(), ...data });
   if (level === "error") console.error(line);
   else if (level === "warn") console.warn(line);
   else console.log(line);
