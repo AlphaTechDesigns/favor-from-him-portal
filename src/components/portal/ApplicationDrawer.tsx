@@ -118,7 +118,7 @@ export function ApplicationDrawer({ id, onClose, onChanged }: { id: string; onCl
             <button onClick={onClose} className="rounded-full p-2 text-[20px] leading-none hover:bg-grey-soft" aria-label="Close">✕</button>
           </div>
           {d?.safetyMode && (
-            <p className="mt-3 rounded-xl bg-[#FEF3F2] px-3 py-2 text-[13.5px] text-[#9A2A1E]">
+            <p className="mt-3 rounded-xl bg-[#FBECE8] px-3 py-2 text-[13.5px] text-[#9A2A1E]">
               ◆ Safety case — applicant emails use a neutral sender and contain no housing details. Check before contacting.
             </p>
           )}
@@ -169,7 +169,7 @@ function Responses({ d, revealed, onReveal }: { d: Detail; revealed: { dateOfBir
         if (!fields.length) return null;
         return (
           <section key={s.id}>
-            <h3 className="mb-2 border-b border-grey-soft pb-1 font-display text-[19px]">{s.number}. {s.title}</h3>
+            <h3 className="mb-2 border-b border-grey-soft pb-1 font-display font-bold text-[19px]">{s.number}. {s.title}</h3>
             <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {fields.map((f) => {
                 let v = f.type === "computed" ? computed(f.id, a) : a[f.id];
@@ -195,7 +195,7 @@ function Documents({ d }: { d: Detail }) {
   return (
     <div className="space-y-5">
       {d.missingDocs.length > 0 && (
-        <div className="rounded-xl border border-[#E8D9A8] bg-[#FFF8EB] p-4 text-[14px]">
+        <div className="rounded-xl border border-[#D3DCDF] bg-[#FFF8EB] p-4 text-[14px]">
           <p className="font-normal text-[#8A4B00]">▲ Required documents not yet received</p>
           <ul className="mt-1 list-disc pl-5">{d.missingDocs.map((m) => <li key={m.id}>{m.label}</li>)}</ul>
           <p className="mt-2 text-grey-text">Use “Info requested” under Review &amp; status to email a secure upload link.</p>
@@ -285,7 +285,7 @@ function ReviewAndStatus({ d, onSaved }: { d: Detail; onSaved: () => void }) {
       <StatusPanel d={d} review={r} onDone={onSaved} />
 
       <section className="space-y-5">
-        <h3 className="border-b border-grey-soft pb-1 font-display text-[20px]">For Office Use Only</h3>
+        <h3 className="border-b border-grey-soft pb-1 font-display font-bold text-[20px]">For Office Use Only</h3>
         <div className="grid gap-4 sm:grid-cols-3">
           <p className="text-[13px] text-grey-text">Date Received<span className="block text-[14px] text-ink">{fmtDate(d.submittedAt, true)}</span></p>
           <p className="text-[13px] text-grey-text">Tracking / Case Number<span className="block text-[14px] tabular-nums text-ink">{d.trackingNumber}</span></p>
@@ -302,7 +302,7 @@ function ReviewAndStatus({ d, onSaved }: { d: Detail; onSaved: () => void }) {
           <div className="grid gap-2 sm:grid-cols-2">
             {checklist.map((o) => (
               <label key={o.value} className="flex items-center gap-2 text-[14px]">
-                <input type="checkbox" className="h-4 w-4 accent-[#087F7F]" checked={r.checklist?.includes(o.value)}
+                <input type="checkbox" className="h-4 w-4 accent-[#00788A]" checked={r.checklist?.includes(o.value)}
                   onChange={(e) => set("checklist", e.target.checked ? [...(r.checklist ?? []), o.value] : r.checklist.filter((x) => x !== o.value))} />
                 {o.label}
               </label>
@@ -427,7 +427,7 @@ function StatusPanel({ d, review, onDone }: { d: Detail; review: Review; onDone:
 
   return (
     <section className="rounded-2xl border border-brand-strong/40 p-5">
-      <h3 className="font-display text-[20px]">Change status</h3>
+      <h3 className="font-display font-bold text-[20px]">Change status</h3>
       <p className="text-[13.5px] text-grey-text">Currently <StatusBadge status={d.status} /></p>
       <div className="mt-4 flex flex-wrap gap-2">
         {Object.entries(STATUS_LABELS).filter(([k]) => k !== d.status && k !== "submitted").map(([k, v]) => (
@@ -446,7 +446,7 @@ function StatusPanel({ d, review, onDone }: { d: Detail; review: Review; onDone:
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {docFields.map((f) => (
                   <label key={f.id} className="flex items-start gap-2 text-[13.5px]">
-                    <input type="checkbox" className="mt-1 h-4 w-4 accent-[#087F7F]" checked={docs.includes(f.id)} onChange={(e) => setDocs(e.target.checked ? [...docs, f.id] : docs.filter((x) => x !== f.id))} />
+                    <input type="checkbox" className="mt-1 h-4 w-4 accent-[#00788A]" checked={docs.includes(f.id)} onChange={(e) => setDocs(e.target.checked ? [...docs, f.id] : docs.filter((x) => x !== f.id))} />
                     {f.label}
                   </label>
                 ))}
@@ -458,17 +458,17 @@ function StatusPanel({ d, review, onDone }: { d: Detail; review: Review; onDone:
             <textarea className="input mt-1 text-[14px]" rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
           </label>
           <label className="flex items-center gap-3 text-[14px]">
-            <input type="checkbox" className="h-5 w-5 accent-[#087F7F]" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+            <input type="checkbox" className="h-5 w-5 accent-[#00788A]" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
             Notify applicant by email
             <span className="text-[13px] text-grey-text">{immediate ? `· ${immediate.template.name}` : "· no applicant email rule for this status"}</span>
           </label>
-          {d.safetyMode && notify && <p className="rounded-xl bg-[#FEF3F2] px-3 py-2 text-[13.5px] text-[#9A2A1E]">◆ Safety case: the applicant will receive the neutral message instead of this template.</p>}
+          {d.safetyMode && notify && <p className="rounded-xl bg-[#FBECE8] px-3 py-2 text-[13.5px] text-[#9A2A1E]">◆ Safety case: the applicant will receive the neutral message instead of this template.</p>}
           {matching.length > 1 && notify && (
             <p className="text-[13px] text-grey-text">Follow-ups also scheduled: {matching.slice(1).map((m) => m.template.name).join(", ")}.</p>
           )}
           {preview && (
             <div className="overflow-hidden rounded-xl border border-grey-soft">
-              <p className="border-b border-grey-soft bg-[#FAFAF9] px-3 py-2 text-[13px]"><span className="text-grey-text">Subject:</span> {preview.subject}</p>
+              <p className="border-b border-grey-soft bg-[#F2F6F7] px-3 py-2 text-[13px]"><span className="text-grey-text">Subject:</span> {preview.subject}</p>
               <iframe title="Email preview" className="h-[360px] w-full bg-white" sandbox="" srcDoc={preview.html} />
             </div>
           )}
@@ -490,7 +490,7 @@ function Activity({ d }: { d: Detail }) {
   return (
     <div className="space-y-8">
       <section>
-        <h3 className="mb-3 font-display text-[19px]">Status history</h3>
+        <h3 className="mb-3 font-display font-bold text-[19px]">Status history</h3>
         <ol className="relative space-y-4 border-l-2 border-grey-soft pl-5">
           {d.statusHistory.map((h) => (
             <li key={h.id}>
@@ -505,12 +505,12 @@ function Activity({ d }: { d: Detail }) {
         </ol>
       </section>
       <section>
-        <h3 className="mb-3 font-display text-[19px]">Emails</h3>
+        <h3 className="mb-3 font-display font-bold text-[19px]">Emails</h3>
         {d.emails.length === 0 ? <p className="text-grey-text">None yet.</p> : (
           <ul className="divide-y divide-grey-soft rounded-xl border border-grey-soft text-[13.5px]">
             {d.emails.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
-                <span className={clsx("rounded-full px-2 py-0.5 text-[12px]", e.status === "sent" ? "bg-[#E8F6EC] text-[#1E6B37]" : e.status === "failed" ? "bg-[#FEF3F2] text-[#9A2A1E]" : e.status === "queued" ? "bg-brand-tint text-brand-deep" : "bg-grey-soft text-grey-text")}>{e.status}</span>
+                <span className={clsx("rounded-full px-2 py-0.5 text-[12px]", e.status === "sent" ? "bg-[#E8F6EC] text-[#1E6B37]" : e.status === "failed" ? "bg-[#FBECE8] text-[#9A2A1E]" : e.status === "queued" ? "bg-brand-tint text-brand-deep" : "bg-grey-soft text-grey-text")}>{e.status}</span>
                 <span className="min-w-0 flex-1 truncate">{e.subject ?? e.templateKey}</span>
                 <span className="text-grey-text">{e.recipient}</span>
                 <span className="w-full text-[12px] text-grey-text">{e.sentAt ? `Sent ${fmtDate(e.sentAt, true)}` : `Scheduled ${fmtDate(e.scheduledFor, true)}`}{e.error ? ` · ${e.error}` : ""}</span>

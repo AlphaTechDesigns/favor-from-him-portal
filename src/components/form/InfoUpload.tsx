@@ -29,7 +29,7 @@ export function InfoUpload(p: { token: string; firstName: string; trackingNumber
     return (
       <div className="animate-step-in text-center">
         <h1 className="h-display text-[40px]">
-          Thank you, <span className="text-brand-teal">{p.firstName}</span>
+          Thank you, <span className="text-brand-strong">{p.firstName}</span>
         </h1>
         <p className="mt-3 text-[17px]">We received {all.length} file{all.length === 1 ? "" : "s"} for {p.trackingNumber}. Your application is back in review.</p>
       </div>
@@ -38,7 +38,7 @@ export function InfoUpload(p: { token: string; firstName: string; trackingNumber
   return (
     <div className="animate-step-in">
       <h1 className="h-display text-[38px] leading-tight">
-        Send your <span className="text-brand-teal">documents</span>
+        Send your <span className="text-brand-strong">documents</span>
       </h1>
       <p className="mt-3 text-[17px]">
         Hi {p.firstName}, please upload the documents below for application <strong className="font-normal">{p.trackingNumber}</strong>. Send copies, not originals.

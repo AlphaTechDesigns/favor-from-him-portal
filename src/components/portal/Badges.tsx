@@ -9,7 +9,7 @@ const STATUS_STYLE: Record<string, string> = {
   approved: "bg-[#E8F6EC] text-[#1E6B37]",
   paid: "bg-[#E8F6EC] text-[#1E6B37]",
   waitlisted: "bg-[#FFF4E5] text-[#8A4B00]",
-  denied: "bg-[#FEF3F2] text-[#9A2A1E]",
+  denied: "bg-[#FBECE8] text-[#9A2A1E]",
   closed: "bg-grey-soft text-grey-text",
   withdrawn: "bg-grey-soft text-grey-text",
 };
@@ -30,7 +30,7 @@ export function PriorityBadge({ priority }: { priority: string }) {
     <span
       className={clsx(
         "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12.5px] font-normal",
-        safety ? "bg-[#FEF3F2] text-[#9A2A1E]" : "bg-[#FFF4E5] text-[#8A4B00]",
+        safety ? "bg-[#FBECE8] text-[#9A2A1E]" : "bg-[#FFF4E5] text-[#8A4B00]",
       )}
     >
       <span aria-hidden>{safety ? "◆" : "▲"}</span>

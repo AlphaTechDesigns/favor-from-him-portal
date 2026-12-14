@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const owner = await requireOwner(); // re-checks the allow-list on every request
   return (
-    <div className="min-h-screen bg-[#FBFBFA]">
+    <div className="min-h-screen bg-[#F2F6F7]">
       <BrandHeader
         compact
         subtitle="Owner Portal"

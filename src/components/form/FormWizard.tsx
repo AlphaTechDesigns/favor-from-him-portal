@@ -57,6 +57,13 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
     } catch {
       /* storage blocked — continue without drafts */
     }
+    // Deep links from the website's service cards: /apply?assist=security_deposit,first_month_rent
+    const allowed = new Set(
+      ((schema.steps[0].fields ?? []).find((f) => f.id === "assistance_requested")?.options as { value: string }[] | undefined ?? []).map((o) => o.value),
+    );
+    const assist = new URLSearchParams(window.location.search).get("assist");
+    const picked = (assist ?? "").split(",").map((x) => x.trim()).filter((x) => allowed.has(x));
+    if (picked.length) setAnswers((a) => (a.assistance_requested ? a : { ...a, assistance_requested: picked }));
   }, []);
 
   // ── Autosave (never SSN, DOB or files) ──
@@ -220,9 +227,9 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
     return (
       <div ref={topRef} className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
         <div className="animate-step-in">
-          <p className="mb-3 text-[14px] uppercase tracking-[0.12em] text-brand-strong">2026–27 Program Year</p>
+          <p className="eyebrow mb-3">2026–27 Program Year</p>
           <h1 className="h-display text-[40px] leading-[1.1] sm:text-[54px]">
-            Housing Assistance <span className="text-brand-teal">Application</span>
+            Housing Assistance <span className="text-brand-strong">Application</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[18px]">
             We&rsquo;re here to offer a hand up to families seeking stability, dignity, and a fresh start through safe housing and God&rsquo;s love.
@@ -231,7 +238,7 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
 
           <div className="mt-8 space-y-3">
             {schema.notices.map((n) => (
-              <div key={n.id} role="note" className="flex gap-3 rounded-2xl border border-[#E8D9A8] bg-cream p-4 text-[15px]">
+              <div key={n.id} role="note" className="flex gap-3 rounded-2xl border border-[#D3DCDF] bg-cream p-4 text-[15px]">
                 <span aria-hidden className="mt-0.5 text-[18px]">!</span>
                 <p>{n.text}</p>
               </div>
@@ -245,7 +252,7 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
               ["One per household", "Only one application is needed for this program year."],
             ].map(([h, t]) => (
               <div key={h} className="card p-5">
-                <p className="font-display text-[19px]">{h}</p>
+                <p className="font-display font-bold text-[19px]">{h}</p>
                 <p className="mt-1 text-[15px] text-grey-text">{t}</p>
               </div>
             ))}
@@ -253,7 +260,7 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
 
           {draftFound && (
             <div className="mt-8 rounded-2xl border border-brand-strong bg-brand-tint p-5">
-              <p className="font-display text-[20px]">Welcome back</p>
+              <p className="font-display font-bold text-[20px]">Welcome back</p>
               <p className="mt-1 text-[15px]">
                 You started an application on this device on{" "}
                 {new Date(draftFound.savedAt).toLocaleDateString("en-US", { month: "long", day: "numeric" })}. For your privacy, your date
@@ -295,11 +302,11 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             <blockquote className="border-l-4 border-brand-teal pl-5">
               <p className="mb-1 text-[13px] uppercase tracking-[0.12em] text-grey-text">Our Mission</p>
-              <p className="font-display text-[18px] italic leading-snug">{schema.introContent.mission}</p>
+              <p className="font-display font-bold text-[18px] italic leading-snug">{schema.introContent.mission}</p>
             </blockquote>
             <blockquote className="border-l-4 border-brand-teal pl-5">
               <p className="mb-1 text-[13px] uppercase tracking-[0.12em] text-grey-text">Our Vision</p>
-              <p className="font-display text-[18px] italic leading-snug">{schema.introContent.vision}</p>
+              <p className="font-display font-bold text-[18px] italic leading-snug">{schema.introContent.vision}</p>
             </blockquote>
           </div>
         </div>
@@ -381,12 +388,12 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
         <section key={step.id} className="animate-step-in" aria-labelledby={`${step.id}-title`}>
           <h2 id={`${step.id}-title`} className="h-display text-[34px] leading-tight sm:text-[44px]">
             {lead}
-            <span className="text-brand-teal">{accent}</span>
+            <span className="text-brand-strong">{accent}</span>
           </h2>
           {step.intro && <p className="mt-3 text-[16px]">{step.intro}</p>}
           {step.helpText && <p className="mt-3 text-[16px] text-grey-text">{step.helpText}</p>}
           {step.notice && (
-            <div role="note" className="mt-4 rounded-2xl border border-[#E8D9A8] bg-cream p-4 text-[15px]">
+            <div role="note" className="mt-4 rounded-2xl border border-[#D3DCDF] bg-cream p-4 text-[15px]">
               {step.notice}
             </div>
           )}
@@ -398,12 +405,12 @@ export function FormWizard({ embedded = false }: { embedded?: boolean }) {
           )}
 
           {errCount > 0 && (
-            <div role="alert" className="mt-6 rounded-2xl border border-[#B42318] bg-[#FEF3F2] p-4 text-[15px] text-[#7A271A]">
+            <div role="alert" className="mt-6 rounded-2xl border border-[#A3361F] bg-[#FBECE8] p-4 text-[15px] text-[#7A271A]">
               Please check {errCount === 1 ? "the highlighted field" : `${errCount} highlighted fields`} before continuing.
             </div>
           )}
           {submitError && isLast && (
-            <div role="alert" className="mt-6 rounded-2xl border border-[#B42318] bg-[#FEF3F2] p-4 text-[15px] text-[#7A271A]">
+            <div role="alert" className="mt-6 rounded-2xl border border-[#A3361F] bg-[#FBECE8] p-4 text-[15px] text-[#7A271A]">
               {submitError}
             </div>
           )}

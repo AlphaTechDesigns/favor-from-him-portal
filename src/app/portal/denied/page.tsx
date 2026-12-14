@@ -6,7 +6,7 @@ export default function Denied() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream px-4">
       <div className="w-full max-w-md animate-step-in rounded-card bg-white p-8 text-center sm:p-10">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF3F2] text-[24px] text-[#9A2A1E]" aria-hidden>
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FBECE8] text-[24px] text-[#9A2A1E]" aria-hidden>
           ✕
         </div>
         <h1 className="h-display mt-5 text-[30px]">This portal is private</h1>

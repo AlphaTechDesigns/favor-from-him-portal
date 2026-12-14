@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Visual language of the Favor From Him Wix Headless site (css/styles.css):
+   Plus Jakarta Sans, navy #0B1215, teal #02A3B8, pill buttons, 12px fields, 20px cards. */
+
 :root {
   color-scheme: light;
 }
@@ -11,47 +14,55 @@ html {
 }
 
 body {
-  @apply bg-white font-body text-[16px] font-light leading-relaxed text-ink antialiased;
+  @apply bg-white font-body text-[16px] font-normal leading-relaxed text-ink antialiased;
 }
 
-/* Brand focus ring: decorative teal is allowed for focus indicators (3:1 against white is met by the 3px ring + offset). */
 :focus-visible {
-  outline: 3px solid #09d0d0;
+  outline: 3px solid #3cc3d6;
   outline-offset: 2px;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-[47px] items-center justify-center gap-2 rounded-full px-7 text-[16px] font-normal transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-transparent px-[26px] text-[17px] font-bold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-60;
   }
+  /* Site .btn-primary: navy, white text */
   .btn-primary {
-    @apply btn bg-brand-strong text-white hover:bg-brand-deep;
+    @apply btn bg-navy text-white hover:bg-navy-2;
   }
+  /* Site .btn-gold: teal, navy text */
+  .btn-gold {
+    @apply btn bg-brand-teal text-navy hover:bg-brand-light;
+  }
+  /* Site .btn-outline */
   .btn-ghost {
-    @apply btn border border-grey bg-white text-ink hover:border-brand-strong hover:text-brand-strong;
+    @apply btn border-navy bg-white text-navy hover:bg-cream;
   }
   .btn-sm {
-    @apply min-h-[36px] px-4 text-[14px];
+    @apply min-h-[44px] px-5 text-[16px];
   }
   .field-label {
-    @apply mb-1.5 block text-[15px] font-normal text-ink;
+    @apply mb-2 block text-[15px] font-bold text-ink;
   }
   .input {
-    @apply block w-full rounded-xl border border-grey bg-white px-4 py-3 text-[16px] font-light text-ink placeholder:text-grey-text/70 transition-shadow focus:border-brand-strong focus:outline-none focus:ring-2 focus:ring-brand-teal/40;
+    @apply block min-h-[52px] w-full rounded-xl border-[1.5px] border-grey bg-white px-4 py-3 text-[16px] font-normal text-ink placeholder:text-grey-text/70 transition-shadow focus:border-brand-strong focus:outline-none focus:ring-2 focus:ring-brand-light/50;
   }
   .input-error {
-    @apply border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/25;
+    @apply border-[#A3361F] focus:border-[#A3361F] focus:ring-[#A3361F]/25;
   }
   .help {
     @apply mt-1.5 text-[14px] text-grey-text;
   }
   .error-text {
-    @apply mt-1.5 flex items-start gap-1.5 text-[14px] font-normal text-[#B42318];
+    @apply mt-1.5 flex items-start gap-1.5 text-[14px] font-semibold text-[#A3361F];
   }
   .card {
     @apply rounded-card border border-grey-soft bg-white;
   }
   .h-display {
-    @apply font-display font-normal tracking-tight text-ink;
+    @apply font-display font-extrabold tracking-[-0.02em] text-ink;
+  }
+  .eyebrow {
+    @apply text-[14px] font-bold uppercase tracking-[0.08em] text-brand-strong;
   }
 }

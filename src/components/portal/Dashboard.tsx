@@ -155,12 +155,12 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
       </section>
 
       {stats && stats.failedEmails > 0 && (
-        <p role="alert" className="flex flex-wrap items-center gap-2 rounded-xl border border-[#F3C1BB] bg-[#FEF3F2] px-4 py-3 text-[14px] text-[#9A2A1E]">
+        <p role="alert" className="flex flex-wrap items-center gap-2 rounded-xl border border-[#F3C1BB] bg-[#FBECE8] px-4 py-3 text-[14px] text-[#9A2A1E]">
           ▲ {stats.failedEmails} email{stats.failedEmails === 1 ? "" : "s"} could not be delivered.
           <a href="/portal/emails?tab=log" className="underline">Open the delivery log</a> to see why and retry.
         </p>
       )}
-      {error && <p role="alert" className="rounded-xl bg-[#FEF3F2] p-3 text-[14px] text-[#9A2A1E]">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-[#FBECE8] p-3 text-[14px] text-[#9A2A1E]">{error}</p>}
 
       {/* Stat tiles */}
       <section aria-label="Totals" className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -173,7 +173,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
         ].map(([label, value, sub], i) => (
           <div key={String(label)} className={clsx("rounded-2xl border border-grey-soft bg-white p-4", i === 0 && "md:border-brand-teal")}>
             <p className="text-[13px] text-grey-text">{label}</p>
-            <p className="mt-1 font-display text-[34px] leading-none tabular-nums">{value ?? "–"}</p>
+            <p className="mt-1 font-display font-bold text-[34px] leading-none tabular-nums">{value ?? "–"}</p>
             <p className="mt-2 truncate text-[12.5px] text-grey-text">{sub}</p>
           </div>
         ))}
@@ -184,7 +184,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
         <div className="rounded-2xl border border-grey-soft bg-white p-5">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <div>
-              <h2 className="font-display text-[20px]">Submissions per day</h2>
+              <h2 className="font-display font-bold text-[20px]">Submissions per day</h2>
               <p className="text-[13px] text-grey-text">Click a bar to list that day&rsquo;s applications.</p>
             </div>
             {day && (
@@ -198,7 +198,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
         <div className="rounded-2xl border border-grey-soft bg-white p-5">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="font-display text-[20px]">Submissions per month</h2>
+              <h2 className="font-display font-bold text-[20px]">Submissions per month</h2>
               <p className="text-[13px] text-grey-text">Approved or paid shown for comparison.</p>
             </div>
             <Legend items={[{ label: "Submissions", color: SERIES.submissions }, { label: "Approved or paid", color: SERIES.approved }]} />
@@ -220,7 +220,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
       {/* Table */}
       <section className="rounded-2xl border border-grey-soft bg-white">
         <div className="flex flex-wrap items-center gap-3 border-b border-grey-soft p-4">
-          <h2 className="font-display text-[20px]">Applications</h2>
+          <h2 className="font-display font-bold text-[20px]">Applications</h2>
           <span className="text-[13px] text-grey-text tabular-nums">{total} matching</span>
           <div className="ml-auto flex flex-wrap gap-2">
             <input
@@ -238,7 +238,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-left text-[14px]">
-            <thead className="bg-[#FAFAF9] text-[12.5px] uppercase tracking-wide text-grey-text">
+            <thead className="bg-[#F2F6F7] text-[12.5px] uppercase tracking-wide text-grey-text">
               <tr>
                 {[
                   ["trackingNumber", "Tracking", false], ["name", "Applicant", true], ["submittedAt", "Submitted", true],

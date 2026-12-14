@@ -55,7 +55,7 @@ export function EmailStudio({ canEdit, ownerEmail }: { canEdit: boolean; ownerEm
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="h-display text-[34px] leading-tight">
-            Email <span className="text-brand-teal">automation</span>
+            Email <span className="text-brand-strong">automation</span>
           </h1>
           <p className="text-[15px] text-grey-text">Rules decide when an email goes out and to whom; templates decide what it says.</p>
         </div>
@@ -142,7 +142,7 @@ function Rules({ rules, templates, canEdit, reload }: { rules: Rule[]; templates
             onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />
         ) : (
           <div className="rounded-2xl border border-dashed border-grey p-6 text-[14px] text-grey-text">
-            <p className="font-display text-[19px] text-ink">How rules work</p>
+            <p className="font-display font-bold text-[19px] text-ink">How rules work</p>
             <ol className="mt-2 list-decimal space-y-1.5 pl-5">
               <li>An event happens (submission, status change, upload, or a schedule).</li>
               <li>Every enabled rule for that event that matches its status and priority filters queues one email.</li>
@@ -191,7 +191,7 @@ function RuleEditor({ rule, templates, onClose, onSaved }: { rule: Rule | null; 
   return (
     <div className="animate-step-in space-y-4 rounded-2xl border border-brand-strong/40 bg-white p-5">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[21px]">{rule ? "Edit rule" : "New rule"}</h2>
+        <h2 className="font-display font-bold text-[21px]">{rule ? "Edit rule" : "New rule"}</h2>
         <button onClick={onClose} className="rounded-full p-1.5 hover:bg-grey-soft" aria-label="Close">✕</button>
       </div>
       <label className="block text-[13px] text-grey-text">Rule name
@@ -260,18 +260,18 @@ function RuleEditor({ rule, templates, onClose, onSaved }: { rule: Rule | null; 
       )}
       {r.delayMinutes > 0 && (
         <label className="flex items-start gap-2 text-[14px]">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#087F7F]" checked={r.requireSameStatus} onChange={(e) => set("requireSameStatus", e.target.checked)} />
+          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#00788A]" checked={r.requireSameStatus} onChange={(e) => set("requireSameStatus", e.target.checked)} />
           Cancel this email if the status changes before it is sent
         </label>
       )}
       {r.trigger === "status_changed" && r.recipient === "applicant" && (
         <label className="flex items-start gap-2 text-[14px]">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#087F7F]" checked={r.respectNotifyToggle} onChange={(e) => set("respectNotifyToggle", e.target.checked)} />
+          <input type="checkbox" className="mt-1 h-4 w-4 accent-[#00788A]" checked={r.respectNotifyToggle} onChange={(e) => set("respectNotifyToggle", e.target.checked)} />
           Only send when “Notify applicant” is ticked on the status change
         </label>
       )}
       <label className="flex items-center gap-2 text-[14px]">
-        <input type="checkbox" className="h-4 w-4 accent-[#087F7F]" checked={r.enabled} onChange={(e) => set("enabled", e.target.checked)} /> Enabled
+        <input type="checkbox" className="h-4 w-4 accent-[#00788A]" checked={r.enabled} onChange={(e) => set("enabled", e.target.checked)} /> Enabled
       </label>
       <p className="rounded-xl bg-cream px-3 py-2 text-[13.5px]">
         When {TRIGGERS[r.trigger].label.toLowerCase()}
@@ -446,7 +446,7 @@ function Templates({ templates, canEdit, reload, ownerEmail }: { templates: Temp
         <div className="flex items-center justify-between border-b border-grey-soft px-4 py-2.5">
           <p className="text-[14px]">Live preview <span className="text-grey-text">· sample data</span></p>
           <label className="flex items-center gap-2 text-[13px] text-grey-text">
-            <input type="checkbox" className="h-4 w-4 accent-[#087F7F]" checked={neutral} onChange={(e) => setNeutral(e.target.checked)} /> Neutral (safety) layout
+            <input type="checkbox" className="h-4 w-4 accent-[#00788A]" checked={neutral} onChange={(e) => setNeutral(e.target.checked)} /> Neutral (safety) layout
           </label>
         </div>
         {preview && (
@@ -485,7 +485,7 @@ function Log({ canEdit }: { canEdit: boolean }) {
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px] text-left text-[13.5px]">
-          <thead className="bg-[#FAFAF9] text-[12px] uppercase tracking-wide text-grey-text">
+          <thead className="bg-[#F2F6F7] text-[12px] uppercase tracking-wide text-grey-text">
             <tr>{["Status", "When", "Application", "To", "Subject / rule", ""].map((h) => <th key={h} className="px-4 py-2.5 font-normal">{h}</th>)}</tr>
           </thead>
           <tbody>

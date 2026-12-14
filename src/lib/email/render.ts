@@ -27,8 +27,9 @@ export function unknownVariables(src: string, known: string[]): string[] {
   return [...found];
 }
 
-const TEAL_STRONG = "#087F7F";
-const TEAL = "#09D0D0";
+const NAVY = "#0B1215"; // site --navy
+const TEAL_STRONG = "#00788A"; // site --gold-text (links)
+const TEAL = "#02A3B8"; // site --gold (accent bar)
 
 function inline(s: string): string {
   return s
@@ -49,8 +50,8 @@ function bodyToHtml(body: string, ctx: Context): string {
       if (btn) {
         const href = btn[2].trim().replace(/&amp;/g, "&");
         if (!/^https?:\/\//.test(href)) return "";
-        return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="background:${TEAL_STRONG};border-radius:999px">
-<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;color:#fff;font-family:Lato,Arial,sans-serif;font-size:16px;text-decoration:none;border-radius:999px">${btn[1].trim()}</a></td></tr></table>`;
+        return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="background:${NAVY};border-radius:999px">
+<a href="${esc(href)}" style="display:inline-block;padding:13px 28px;color:#fff;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;font-weight:700;text-decoration:none;border-radius:999px">${btn[1].trim()}</a></td></tr></table>`;
       }
       const lines = b.split("\n");
       if (lines.every((l) => /^\s*-\s+/.test(l))) {
@@ -73,24 +74,24 @@ function bodyToText(body: string, ctx: Context): string {
 export function renderEmail(t: { subject: string; body: string }, ctx: Context, opts: { neutral?: boolean; appUrl?: string } = {}) {
   const subject = interpolate(t.subject, ctx, false).replace(/[\r\n]+/g, " ").trim();
   const content = bodyToHtml(t.body, ctx);
-  const logo = opts.appUrl ? `${opts.appUrl}/logo.png` : "";
+  const logo = opts.appUrl ? `${opts.appUrl}/emblem.png` : ""; // PNG: Outlook and Gmail don't show WebP
   // Neutral mode (safety cases): no logo, no organization name in the header.
   const header = opts.neutral
     ? `<td style="padding:22px 32px;background:#F4F4F4;font-family:Arial,sans-serif;font-size:14px;color:#333">Message about your request</td>`
-    : `<td style="padding:18px 32px;background:${TEAL_STRONG}">
+    : `<td style="padding:18px 32px;background:${NAVY}">
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          ${logo ? `<td style="padding-right:12px"><img src="${logo}" width="40" height="40" alt="" style="display:block;border-radius:8px;background:#fff"></td>` : ""}
-          <td style="font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#fff">Favor From Him Inc</td>
+          ${logo ? `<td style="padding-right:12px"><img src="${logo}" width="24" height="40" alt="" style="display:block"></td>` : ""}
+          <td style="font-family:Cinzel,Georgia,serif;font-weight:700;font-size:21px;letter-spacing:.03em;color:${TEAL}">FAVOR FROM HIM<br><span style="font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:12px;letter-spacing:0;color:#C3C2C2">Grace Through Sacrifice</span></td>
         </tr></table></td>`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
-<body style="margin:0;padding:0;background:#FEFAEF">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FEFAEF"><tr><td align="center" style="padding:24px 12px">
+<body style="margin:0;padding:0;background:#F2F6F7">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F6F7"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #EEE">
 <tr>${header}</tr>
 <tr><td style="height:4px;background:${opts.neutral ? "#DDD" : TEAL}"></td></tr>
-<tr><td style="padding:32px;font-family:Lato,Arial,sans-serif;font-size:16px;line-height:1.6;color:#111">${content}</td></tr>
-${opts.neutral ? "" : `<tr><td style="padding:20px 32px;border-top:1px solid #EEE;font-family:Lato,Arial,sans-serif;font-size:13px;line-height:1.5;color:#5B5C5E">
-Favor From Him Inc. · 336-355-8169 · <a href="mailto:djparnell@favorfromhim.org" style="color:#5B5C5E">djparnell@favorfromhim.org</a><br>
+<tr><td style="padding:32px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;line-height:1.6;color:#0B1215">${content}</td></tr>
+${opts.neutral ? "" : `<tr><td style="padding:20px 32px;border-top:1px solid #EEE;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:13px;line-height:1.5;color:#56676C">
+Favor From Him Inc. · 336-355-8169 · <a href="mailto:djparnell@favorfromhim.org" style="color:#56676C">djparnell@favorfromhim.org</a><br>
 Mon, Tue, Thu 9 AM–4 PM · Wed & Fri 9 AM–12 PM<br>
 We are not an emergency service. In an emergency, call 911. For housing crisis help any time, dial 211.</td></tr>`}
 </table></td></tr></table></body></html>`;

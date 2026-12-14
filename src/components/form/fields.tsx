@@ -74,7 +74,7 @@ export function FieldView(p: FieldProps) {
       return (
         <div className="rounded-xl bg-cream px-4 py-3">
           <p className="text-[14px] text-grey-text">{field.label}</p>
-          <p className="font-display text-[22px]">{field.format === "currency" ? money(Number(v)) : String(v)}</p>
+          <p className="font-display font-bold text-[22px]">{field.format === "currency" ? money(Number(v)) : String(v)}</p>
         </div>
       );
     }
@@ -87,13 +87,13 @@ export function FieldView(p: FieldProps) {
             className={clsx(
               "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors",
               p.value === true ? "border-brand-strong bg-brand-tint" : "border-grey-soft hover:border-grey",
-              p.error && "border-[#B42318]",
+              p.error && "border-[#A3361F]",
             )}
           >
             <input
               id={p.name}
               type="checkbox"
-              className="mt-1 h-5 w-5 flex-none accent-[#087F7F]"
+              className="mt-1 h-5 w-5 flex-none accent-[#00788A]"
               checked={p.value === true}
               onChange={(e) => p.onChange(e.target.checked)}
               onBlur={p.onBlur}
@@ -120,7 +120,7 @@ export function FieldView(p: FieldProps) {
           <Label field={field} htmlFor={p.name} required={required} />
           <select
             id={p.name}
-            className={clsx("input appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><path d=%22M5 7l5 5 5-5%22 stroke=%22%23087F7F%22 stroke-width=%222%22 fill=%22none%22/></svg>')] bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-10", p.error && "input-error")}
+            className={clsx("input appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><path d=%22M5 7l5 5 5-5%22 stroke=%22%2300788A%22 stroke-width=%222%22 fill=%22none%22/></svg>')] bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-10", p.error && "input-error")}
             value={String(p.value ?? "")}
             onChange={(e) => p.onChange(e.target.value)}
             onBlur={p.onBlur}
@@ -250,7 +250,7 @@ function OptionCard({
         checked={checked}
         onChange={onChange}
         onBlur={onBlur}
-        className="h-5 w-5 flex-none accent-[#087F7F]"
+        className="h-5 w-5 flex-none accent-[#00788A]"
         aria-describedby={describedBy}
         aria-invalid={invalid}
       />
@@ -308,7 +308,7 @@ function RadioGroup(p: FieldProps & { required: boolean; describedBy?: string; h
 function ContentBlock({ field }: { field: Field }) {
   return (
     <div className="rounded-2xl border-l-4 border-brand-teal bg-cream px-5 py-4 text-[15px] leading-relaxed">
-      {field.label && <p className="mb-2 font-display text-[19px]">{field.label}</p>}
+      {field.label && <p className="mb-2 font-display font-bold text-[19px]">{field.label}</p>}
       {field.items ? (
         <ol className="list-decimal space-y-1.5 pl-5">
           {field.items.map((t) => (
@@ -329,7 +329,7 @@ function SignatureField(p: FieldProps & { required: boolean; describedBy?: strin
       <Label field={p.field} htmlFor={p.name} required={p.required} />
       <input
         id={p.name}
-        className={clsx("input font-display text-[22px] italic", p.error && "input-error")}
+        className={clsx("input font-display font-bold text-[22px] italic", p.error && "input-error")}
         placeholder="Type your full legal name"
         autoComplete="name"
         value={s}
@@ -366,7 +366,7 @@ function Repeater(p: FieldProps & { required: boolean }) {
         {rows.map((row, i) => (
           <div key={i} className="animate-step-in rounded-2xl border border-grey-soft bg-white p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-display text-[18px]">
+              <p className="font-display font-bold text-[18px]">
                 {noun[0].toUpperCase() + noun.slice(1)} {i + 1}
               </p>
               {rows.length > (p.field.minItems ?? 0) && (

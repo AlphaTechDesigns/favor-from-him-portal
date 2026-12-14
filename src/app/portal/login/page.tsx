@@ -11,10 +11,12 @@ export default async function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream px-4">
       <div className="w-full max-w-md animate-step-in rounded-card bg-white p-8 text-center shadow-[0_1px_0_#eee] sm:p-10">
-        <Image src="/logo.png" alt="" width={72} height={72} className="mx-auto" priority />
-        <p className="mt-3 font-display text-[25px] tracking-[0.5px] text-brand-teal">Favor From Him Inc</p>
+        <div className="mx-auto flex w-fit items-center gap-3 rounded-2xl bg-navy px-5 py-3">
+          <Image src="/emblem.webp" alt="" width={32} height={54} priority />
+          <span className="font-brand text-[22px] font-bold tracking-[0.03em] text-brand-teal">Favor From Him</span>
+        </div>
         <h1 className="h-display mt-6 text-[34px] leading-tight">
-          Owner <span className="text-brand-teal">Portal</span>
+          Owner <span className="text-brand-strong">Portal</span>
         </h1>
         <p className="mt-3 text-[15px] text-grey-text">Private to Favor From Him staff. Sign in with your authorized Google account.</p>
         <form
