@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-// Same fonts as the Favor From Him Wix Headless site:
-// Plus Jakarta Sans (400–800) for everything, Cinzel 700 for the wordmark.
-const body = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body", display: "swap" });
-const brand = Cinzel({ subsets: ["latin"], weight: ["700"], variable: "--font-brand", display: "swap" });
+// Same fonts as the Favor From Him Wix Headless site: Plus Jakarta Sans (variable
+// 200–800) for everything, Cinzel 700 for the wordmark. Bundled from Fontsource
+// (SIL Open Font License, see ./fonts) so builds never depend on fonts.googleapis.com.
+const body = localFont({
+  src: "./fonts/PlusJakartaSans-latin-variable.woff2",
+  weight: "200 800",
+  variable: "--font-body",
+  display: "swap",
+});
+const brand = localFont({ src: "./fonts/Cinzel-latin-700.woff2", weight: "700", variable: "--font-brand", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Housing Assistance Application · Favor From Him", template: "%s · Favor From Him" },
