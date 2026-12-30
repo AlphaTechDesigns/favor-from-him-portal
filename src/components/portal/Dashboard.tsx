@@ -6,6 +6,7 @@ import { api, fmtDate, fmtUsd } from "./api";
 import { DailyChart, Legend, MonthlyChart, SERIES } from "./Charts";
 import { PriorityBadge, StatusBadge } from "./Badges";
 import { ApplicationDrawer } from "./ApplicationDrawer";
+import { NeedsAttention, ProgramInsights, type InsightsData } from "./Insights";
 import { STATUS_LABELS } from "@/lib/config";
 
 interface Stats {
@@ -47,6 +48,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
   const [qDebounced, setQDebounced] = useState("");
   const [day, setDay] = useState<string | undefined>();
   const [stats, setStats] = useState<Stats | null>(null);
+  const [insights, setInsights] = useState<InsightsData | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -78,6 +80,7 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
     p.set("to", to);
     p.delete("q");
     api<Stats>(`/api/portal/stats?${p}`).then(setStats).catch((e) => setError(e.message));
+    api<InsightsData>(`/api/portal/insights?${p}`).then(setInsights).catch((e) => setError(e.message));
   }, [from, to, status, priority, reload]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -179,6 +182,8 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
         ))}
       </section>
 
+      <NeedsAttention data={insights} onOpen={setOpenId} />
+
       {/* Charts */}
       <section className="grid gap-4 xl:grid-cols-2">
         <div className="rounded-2xl border border-grey-soft bg-white p-5">
@@ -206,6 +211,8 @@ export function Dashboard({ initialAppId }: { initialAppId?: string }) {
           {stats ? <MonthlyChart data={stats.monthly} /> : <div className="h-[260px] animate-pulse rounded-xl bg-grey-soft/50" />}
         </div>
       </section>
+
+      <ProgramInsights data={insights} />
 
       {stats && Object.keys(stats.byStatus).length > 0 && (
         <section aria-label="By status" className="flex flex-wrap gap-2">
